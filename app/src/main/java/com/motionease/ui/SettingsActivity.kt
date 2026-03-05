@@ -83,8 +83,11 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupSliders() {
         binding.seekParticleCount.max = 18
-        binding.seekOpacity.max = 100
+        binding.seekOpacity.max = 95
         binding.seekSize.max = 20
+        binding.seekParticleCount.progress = 6
+        binding.seekOpacity.progress = 75
+        binding.seekSize.progress = 6
     }
 
     private fun saveSettings() {
@@ -93,7 +96,12 @@ class SettingsActivity : AppCompatActivity() {
         val size = (binding.seekSize.progress + 4).toFloat()
 
         startService(Intent(this, OverlayService::class.java).apply {
-            action = OverlayService.ACTION_UPDATE_PROFILE
+            action = OverlayService.ACTION_UPDATE_PARTICLES
+            putExtra(OverlayService.EXTRA_SHAPE, selectedShape)
+            putExtra(OverlayService.EXTRA_PALETTE, selectedPalette)
+            putExtra(OverlayService.EXTRA_OPACITY, opacity)
+            putExtra(OverlayService.EXTRA_SIZE, size)
+            putExtra(OverlayService.EXTRA_COUNT, count)
         })
     }
 
