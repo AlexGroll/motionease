@@ -1,20 +1,17 @@
 package com.motionease.overlay.particle;
 
-@kotlin.Metadata(mv = {1, 9, 0}, k = 1, xi = 48, d1 = {"\u0000.\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u0004\n\u0002\u0010\b\n\u0000\n\u0002\u0018\u0002\n\u0002\b\'\n\u0002\u0010\u000b\n\u0002\b\u0003\n\u0002\u0010\u000e\n\u0000\b\u0086\b\u0018\u00002\u00020\u0001B_\u0012\b\b\u0002\u0010\u0002\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0004\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0005\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0006\u001a\u00020\u0003\u0012\b\b\u0002\u0010\u0007\u001a\u00020\b\u0012\b\b\u0002\u0010\t\u001a\u00020\n\u0012\b\b\u0002\u0010\u000b\u001a\u00020\u0003\u0012\b\b\u0002\u0010\f\u001a\u00020\u0003\u0012\b\b\u0002\u0010\r\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\u000eJ\t\u0010\'\u001a\u00020\u0003H\u00c6\u0003J\t\u0010(\u001a\u00020\u0003H\u00c6\u0003J\t\u0010)\u001a\u00020\u0003H\u00c6\u0003J\t\u0010*\u001a\u00020\u0003H\u00c6\u0003J\t\u0010+\u001a\u00020\bH\u00c6\u0003J\t\u0010,\u001a\u00020\nH\u00c6\u0003J\t\u0010-\u001a\u00020\u0003H\u00c6\u0003J\t\u0010.\u001a\u00020\u0003H\u00c6\u0003J\t\u0010/\u001a\u00020\u0003H\u00c6\u0003Jc\u00100\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\b2\b\b\u0002\u0010\t\u001a\u00020\n2\b\b\u0002\u0010\u000b\u001a\u00020\u00032\b\b\u0002\u0010\f\u001a\u00020\u00032\b\b\u0002\u0010\r\u001a\u00020\u0003H\u00c6\u0001J\u0013\u00101\u001a\u0002022\b\u00103\u001a\u0004\u0018\u00010\u0001H\u00d6\u0003J\t\u00104\u001a\u00020\bH\u00d6\u0001J\t\u00105\u001a\u000206H\u00d6\u0001R\u001a\u0010\u0007\u001a\u00020\bX\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u000f\u0010\u0010\"\u0004\b\u0011\u0010\u0012R\u001a\u0010\u0006\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u0013\u0010\u0014\"\u0004\b\u0015\u0010\u0016R\u001a\u0010\r\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u0017\u0010\u0014\"\u0004\b\u0018\u0010\u0016R\u001a\u0010\t\u001a\u00020\nX\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u0019\u0010\u001a\"\u0004\b\u001b\u0010\u001cR\u001a\u0010\u0005\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u001d\u0010\u0014\"\u0004\b\u001e\u0010\u0016R\u001a\u0010\u000b\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u001f\u0010\u0014\"\u0004\b \u0010\u0016R\u001a\u0010\f\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b!\u0010\u0014\"\u0004\b\"\u0010\u0016R\u001a\u0010\u0002\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b#\u0010\u0014\"\u0004\b$\u0010\u0016R\u001a\u0010\u0004\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b%\u0010\u0014\"\u0004\b&\u0010\u0016\u00a8\u00067"}, d2 = {"Lcom/motionease/overlay/particle/Particle;", "", "x", "", "y", "size", "opacity", "color", "", "shape", "Lcom/motionease/overlay/particle/ParticleShape;", "velocityX", "velocityY", "rotation", "(FFFFILcom/motionease/overlay/particle/ParticleShape;FFF)V", "getColor", "()I", "setColor", "(I)V", "getOpacity", "()F", "setOpacity", "(F)V", "getRotation", "setRotation", "getShape", "()Lcom/motionease/overlay/particle/ParticleShape;", "setShape", "(Lcom/motionease/overlay/particle/ParticleShape;)V", "getSize", "setSize", "getVelocityX", "setVelocityX", "getVelocityY", "setVelocityY", "getX", "setX", "getY", "setY", "component1", "component2", "component3", "component4", "component5", "component6", "component7", "component8", "component9", "copy", "equals", "", "other", "hashCode", "toString", "", "app_debug"})
+@kotlin.Metadata(mv = {1, 9, 0}, k = 1, xi = 48, d1 = {"\u0000(\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0007\n\u0002\b\u001a\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\b\n\u0000\n\u0002\u0010\u000e\n\u0002\b\u0002\b\u0086\b\u0018\u0000 $2\u00020\u0001:\u0001$B5\u0012\u0006\u0010\u0002\u001a\u00020\u0003\u0012\u0006\u0010\u0004\u001a\u00020\u0003\u0012\u0006\u0010\u0005\u001a\u00020\u0003\u0012\u0006\u0010\u0006\u001a\u00020\u0003\u0012\u0006\u0010\u0007\u001a\u00020\u0003\u0012\u0006\u0010\b\u001a\u00020\u0003\u00a2\u0006\u0002\u0010\tJ\t\u0010\u0016\u001a\u00020\u0003H\u00c6\u0003J\t\u0010\u0017\u001a\u00020\u0003H\u00c6\u0003J\t\u0010\u0018\u001a\u00020\u0003H\u00c6\u0003J\t\u0010\u0019\u001a\u00020\u0003H\u00c6\u0003J\t\u0010\u001a\u001a\u00020\u0003H\u00c6\u0003J\t\u0010\u001b\u001a\u00020\u0003H\u00c6\u0003JE\u0010\u001c\u001a\u00020\u00002\b\b\u0002\u0010\u0002\u001a\u00020\u00032\b\b\u0002\u0010\u0004\u001a\u00020\u00032\b\b\u0002\u0010\u0005\u001a\u00020\u00032\b\b\u0002\u0010\u0006\u001a\u00020\u00032\b\b\u0002\u0010\u0007\u001a\u00020\u00032\b\b\u0002\u0010\b\u001a\u00020\u0003H\u00c6\u0001J\u0013\u0010\u001d\u001a\u00020\u001e2\b\u0010\u001f\u001a\u0004\u0018\u00010\u0001H\u00d6\u0003J\t\u0010 \u001a\u00020!H\u00d6\u0001J\t\u0010\"\u001a\u00020#H\u00d6\u0001R\u0011\u0010\b\u001a\u00020\u0003\u00a2\u0006\b\n\u0000\u001a\u0004\b\n\u0010\u000bR\u0011\u0010\u0007\u001a\u00020\u0003\u00a2\u0006\b\n\u0000\u001a\u0004\b\f\u0010\u000bR\u001a\u0010\u0005\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\r\u0010\u000b\"\u0004\b\u000e\u0010\u000fR\u001a\u0010\u0006\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u0010\u0010\u000b\"\u0004\b\u0011\u0010\u000fR\u001a\u0010\u0002\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u0012\u0010\u000b\"\u0004\b\u0013\u0010\u000fR\u001a\u0010\u0004\u001a\u00020\u0003X\u0086\u000e\u00a2\u0006\u000e\n\u0000\u001a\u0004\b\u0014\u0010\u000b\"\u0004\b\u0015\u0010\u000f\u00a8\u0006%"}, d2 = {"Lcom/motionease/overlay/particle/Particle;", "", "x", "", "y", "vx", "vy", "screenW", "screenH", "(FFFFFF)V", "getScreenH", "()F", "getScreenW", "getVx", "setVx", "(F)V", "getVy", "setVy", "getX", "setX", "getY", "setY", "component1", "component2", "component3", "component4", "component5", "component6", "copy", "equals", "", "other", "hashCode", "", "toString", "", "Companion", "app_debug"})
 public final class Particle {
     private float x;
     private float y;
-    private float size;
-    private float opacity;
-    private int color;
+    private float vx;
+    private float vy;
+    private final float screenW = 0.0F;
+    private final float screenH = 0.0F;
     @org.jetbrains.annotations.NotNull()
-    private com.motionease.overlay.particle.ParticleShape shape;
-    private float velocityX;
-    private float velocityY;
-    private float rotation;
+    public static final com.motionease.overlay.particle.Particle.Companion Companion = null;
     
-    public Particle(float x, float y, float size, float opacity, int color, @org.jetbrains.annotations.NotNull()
-    com.motionease.overlay.particle.ParticleShape shape, float velocityX, float velocityY, float rotation) {
+    public Particle(float x, float y, float vx, float vy, float screenW, float screenH) {
         super();
     }
     
@@ -32,59 +29,26 @@ public final class Particle {
     public final void setY(float p0) {
     }
     
-    public final float getSize() {
+    public final float getVx() {
         return 0.0F;
     }
     
-    public final void setSize(float p0) {
+    public final void setVx(float p0) {
     }
     
-    public final float getOpacity() {
+    public final float getVy() {
         return 0.0F;
     }
     
-    public final void setOpacity(float p0) {
+    public final void setVy(float p0) {
     }
     
-    public final int getColor() {
-        return 0;
-    }
-    
-    public final void setColor(int p0) {
-    }
-    
-    @org.jetbrains.annotations.NotNull()
-    public final com.motionease.overlay.particle.ParticleShape getShape() {
-        return null;
-    }
-    
-    public final void setShape(@org.jetbrains.annotations.NotNull()
-    com.motionease.overlay.particle.ParticleShape p0) {
-    }
-    
-    public final float getVelocityX() {
+    public final float getScreenW() {
         return 0.0F;
     }
     
-    public final void setVelocityX(float p0) {
-    }
-    
-    public final float getVelocityY() {
+    public final float getScreenH() {
         return 0.0F;
-    }
-    
-    public final void setVelocityY(float p0) {
-    }
-    
-    public final float getRotation() {
-        return 0.0F;
-    }
-    
-    public final void setRotation(float p0) {
-    }
-    
-    public Particle() {
-        super();
     }
     
     public final float component1() {
@@ -103,30 +67,16 @@ public final class Particle {
         return 0.0F;
     }
     
-    public final int component5() {
-        return 0;
-    }
-    
-    @org.jetbrains.annotations.NotNull()
-    public final com.motionease.overlay.particle.ParticleShape component6() {
-        return null;
-    }
-    
-    public final float component7() {
+    public final float component5() {
         return 0.0F;
     }
     
-    public final float component8() {
-        return 0.0F;
-    }
-    
-    public final float component9() {
+    public final float component6() {
         return 0.0F;
     }
     
     @org.jetbrains.annotations.NotNull()
-    public final com.motionease.overlay.particle.Particle copy(float x, float y, float size, float opacity, int color, @org.jetbrains.annotations.NotNull()
-    com.motionease.overlay.particle.ParticleShape shape, float velocityX, float velocityY, float rotation) {
+    public final com.motionease.overlay.particle.Particle copy(float x, float y, float vx, float vy, float screenW, float screenH) {
         return null;
     }
     
@@ -145,5 +95,18 @@ public final class Particle {
     @org.jetbrains.annotations.NotNull()
     public java.lang.String toString() {
         return null;
+    }
+    
+    @kotlin.Metadata(mv = {1, 9, 0}, k = 1, xi = 48, d1 = {"\u0000 \n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\b\n\u0002\b\u0002\n\u0002\u0010\u0007\n\u0000\b\u0086\u0003\u0018\u00002\u00020\u0001B\u0007\b\u0002\u00a2\u0006\u0002\u0010\u0002J\u001e\u0010\u0003\u001a\u00020\u00042\u0006\u0010\u0005\u001a\u00020\u00062\u0006\u0010\u0007\u001a\u00020\u00062\u0006\u0010\b\u001a\u00020\t\u00a8\u0006\n"}, d2 = {"Lcom/motionease/overlay/particle/Particle$Companion;", "", "()V", "random", "Lcom/motionease/overlay/particle/Particle;", "w", "", "h", "size", "", "app_debug"})
+    public static final class Companion {
+        
+        private Companion() {
+            super();
+        }
+        
+        @org.jetbrains.annotations.NotNull()
+        public final com.motionease.overlay.particle.Particle random(int w, int h, float size) {
+            return null;
+        }
     }
 }

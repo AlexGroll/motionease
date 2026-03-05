@@ -3,7 +3,6 @@ package com.motionease.overlay.particle
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Path
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -40,11 +39,12 @@ class ParticleSystem @Inject constructor() {
     fun draw(canvas: Canvas) {
         val colors = palette.colors
         particles.forEachIndexed { i, p ->
-            val color = Color.parseColor(colors[i % colors.size])
-            paint.color = Color.argb((opacity * 255).toInt(),
-                Color.red(color), Color.green(color), Color.blue(color))
+            val hexColor = colors[i % colors.size]
+            val baseColor = Color.parseColor(hexColor)
+            val alpha = (opacity * 255).toInt()
+            paint.color = Color.argb(alpha, Color.red(baseColor), Color.green(baseColor), Color.blue(baseColor))
             paint.style = Paint.Style.FILL
-            ParticleRenderer.draw(canvas, paint, p, shape, size)
+            canvas.drawCircle(p.x, p.y, size, paint)
         }
     }
 }
