@@ -8,36 +8,53 @@ class MotionProcessor @Inject constructor() {
 
     private val filter = LowPassFilter()
 
+    // inertia: 0.0 = risposta immediata, 1.0 = risposta molto lenta e fluida
+    private var velocityX = 0f
+    private var velocityY = 0f
+
     fun process(
         raw: FloatArray,
         profile: VehicleProfile,
-        intensity: Float
+        intensity: Float,
+        inertia: Float = 0.5f
     ): MotionState {
         val filtered = filter.filter(raw)
 
         val x = filtered[0]
         val y = filtered[1]
-        val z = filtered[2]
 
-        // Sotto soglia -> nessun movimento (dead zone)
-        val magnitude = Math.sqrt((x * x + y * y + z * z).toDouble()).toFloat()
+        val magnitude = Math.sqrt((x * x + y * y).toDouble()).toFloat()
         if (magnitude < profile.threshold) {
-            return MotionState(isActive = false)
+            // Smorzamento graduale anche quando fermo
+            velocityX *= inertia
+            velocityY *= inertia
+            return MotionState(
+                offsetX = velocityX,
+                offsetY = velocityY,
+                isActive = kotlin.math.abs(velocityX) > 0.01f || kotlin.math.abs(velocityY) > 0.01f
+            )
         }
 
-        // Mapping: particelle si muovono in direzione OPPOSTA all'accelerazione
-        val offsetX = -x * profile.gainLateral * intensity
-        val offsetY = -y * profile.gainLongitudinal * intensity
+        // Target: direzione opposta all'accelerazione
+        val targetX = -x * profile.gainLateral * intensity
+        val targetY = -y * profile.gainLongitudinal * intensity
 
-        // Clamp output
+        // Interpolazione con inerzia: piu' alto = piu' pigro/fluido
+        velocityX = velocityX * inertia + targetX * (1f - inertia)
+        velocityY = velocityY * inertia + targetY * (1f - inertia)
+
         val maxOffset = 40f
         return MotionState(
-            offsetX = offsetX.coerceIn(-maxOffset, maxOffset),
-            offsetY = offsetY.coerceIn(-maxOffset, maxOffset),
+            offsetX = velocityX.coerceIn(-maxOffset, maxOffset),
+            offsetY = velocityY.coerceIn(-maxOffset, maxOffset),
             intensity = intensity,
             isActive = true
         )
     }
 
-    fun reset() = filter.reset()
+    fun reset() {
+        filter.reset()
+        velocityX = 0f
+        velocityY = 0f
+    }
 }

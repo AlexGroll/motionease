@@ -29,14 +29,17 @@ class OverlayService : Service() {
 
     private var currentProfile = VehicleProfile.defaults[VehicleType.CAR]!!
     private var intensity = 1f
+    private var inertia = 0.5f   // default: medio
 
     companion object {
         const val CHANNEL_ID = "motionease_overlay"
         const val ACTION_STOP = "com.motionease.STOP"
         const val ACTION_UPDATE_PROFILE = "com.motionease.UPDATE_PROFILE"
         const val ACTION_UPDATE_INTENSITY = "com.motionease.UPDATE_INTENSITY"
+        const val ACTION_UPDATE_INERTIA = "com.motionease.UPDATE_INERTIA"
         const val EXTRA_VEHICLE_TYPE = "vehicle_type"
         const val EXTRA_INTENSITY = "intensity"
+        const val EXTRA_INERTIA = "inertia"
     }
 
     override fun onCreate() {
@@ -50,7 +53,6 @@ class OverlayService : Service() {
     private fun setupOverlay() {
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         overlayView = MotionOverlayView(this)
-
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -66,7 +68,7 @@ class OverlayService : Service() {
     private fun startSensorCollection() {
         scope.launch {
             sensorReader.accelerometerFlow().collect { raw ->
-                val state = motionProcessor.process(raw, currentProfile, intensity)
+                val state = motionProcessor.process(raw, currentProfile, intensity, inertia)
                 overlayView.updateMotion(state)
             }
         }
@@ -81,6 +83,9 @@ class OverlayService : Service() {
             }
             ACTION_UPDATE_INTENSITY -> {
                 intensity = intent.getFloatExtra(EXTRA_INTENSITY, 1f)
+            }
+            ACTION_UPDATE_INERTIA -> {
+                inertia = intent.getFloatExtra(EXTRA_INERTIA, 0.5f)
             }
         }
         return START_STICKY
