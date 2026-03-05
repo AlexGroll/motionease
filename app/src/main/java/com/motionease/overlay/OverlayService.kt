@@ -1,0 +1,109 @@
+package com.motionease.overlay
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.Service
+import android.content.Intent
+import android.graphics.PixelFormat
+import android.os.IBinder
+import android.view.WindowManager
+import androidx.core.app.NotificationCompat
+import com.motionease.core.motion.MotionProcessor
+import com.motionease.core.profile.VehicleProfile
+import com.motionease.core.profile.VehicleType
+import com.motionease.core.sensor.SensorReader
+import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.*
+import javax.inject.Inject
+
+@AndroidEntryPoint
+class OverlayService : Service() {
+
+    @Inject lateinit var sensorReader: SensorReader
+    @Inject lateinit var motionProcessor: MotionProcessor
+
+    private lateinit var windowManager: WindowManager
+    private lateinit var overlayView: MotionOverlayView
+    private val scope = CoroutineScope(Dispatchers.Main + SupervisorJob())
+
+    private var currentProfile = VehicleProfile.defaults[VehicleType.CAR]!!
+    private var intensity = 1f
+
+    companion object {
+        const val CHANNEL_ID = "motionease_overlay"
+        const val ACTION_STOP = "com.motionease.STOP"
+        const val ACTION_UPDATE_PROFILE = "com.motionease.UPDATE_PROFILE"
+        const val ACTION_UPDATE_INTENSITY = "com.motionease.UPDATE_INTENSITY"
+        const val EXTRA_VEHICLE_TYPE = "vehicle_type"
+        const val EXTRA_INTENSITY = "intensity"
+    }
+
+    override fun onCreate() {
+        super.onCreate()
+        createNotificationChannel()
+        startForeground(1, buildNotification())
+        setupOverlay()
+        startSensorCollection()
+    }
+
+    private fun setupOverlay() {
+        windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        overlayView = MotionOverlayView(this)
+
+        val params = WindowManager.LayoutParams(
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            PixelFormat.TRANSLUCENT
+        )
+        windowManager.addView(overlayView, params)
+    }
+
+    private fun startSensorCollection() {
+        scope.launch {
+            sensorReader.accelerometerFlow().collect { raw ->
+                val state = motionProcessor.process(raw, currentProfile, intensity)
+                overlayView.updateMotion(state)
+            }
+        }
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_STOP -> stopSelf()
+            ACTION_UPDATE_PROFILE -> {
+                val type = intent.getSerializableExtra(EXTRA_VEHICLE_TYPE) as? VehicleType
+                type?.let { currentProfile = VehicleProfile.defaults[it]!! }
+            }
+            ACTION_UPDATE_INTENSITY -> {
+                intensity = intent.getFloatExtra(EXTRA_INTENSITY, 1f)
+            }
+        }
+        return START_STICKY
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        scope.cancel()
+        if (::overlayView.isInitialized) windowManager.removeView(overlayView)
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    private fun createNotificationChannel() {
+        val channel = NotificationChannel(CHANNEL_ID, "MotionEase Overlay", NotificationManager.IMPORTANCE_LOW)
+        getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+    }
+
+    private fun buildNotification(): Notification =
+        NotificationCompat.Builder(this, CHANNEL_ID)
+            .setContentTitle("MotionEase attivo")
+            .setContentText("Overlay antichinetosi in esecuzione")
+            .setSmallIcon(android.R.drawable.ic_menu_compass)
+            .setPriority(NotificationCompat.PRIORITY_LOW)
+            .build()
+}
