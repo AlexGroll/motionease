@@ -14,6 +14,7 @@ import com.motionease.di.AppModule;
 import com.motionease.di.AppModule_ProvideSensorManagerFactory;
 import com.motionease.overlay.OverlayService;
 import com.motionease.overlay.OverlayService_MembersInjector;
+import com.motionease.overlay.particle.ParticleSystem;
 import com.motionease.ui.MainActivity;
 import com.motionease.ui.SettingsActivity;
 import dagger.hilt.android.ActivityRetainedLifecycle;
@@ -505,6 +506,7 @@ public final class DaggerMotionEaseApp_HiltComponents_SingletonC {
     private OverlayService injectOverlayService2(OverlayService instance) {
       OverlayService_MembersInjector.injectSensorReader(instance, sensorReader());
       OverlayService_MembersInjector.injectMotionProcessor(instance, new MotionProcessor());
+      OverlayService_MembersInjector.injectParticleSystem(instance, singletonCImpl.particleSystemProvider.get());
       return instance;
     }
   }
@@ -516,6 +518,8 @@ public final class DaggerMotionEaseApp_HiltComponents_SingletonC {
 
     private Provider<SensorManager> provideSensorManagerProvider;
 
+    private Provider<ParticleSystem> particleSystemProvider;
+
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
       initialize(applicationContextModuleParam);
@@ -525,10 +529,11 @@ public final class DaggerMotionEaseApp_HiltComponents_SingletonC {
     @SuppressWarnings("unchecked")
     private void initialize(final ApplicationContextModule applicationContextModuleParam) {
       this.provideSensorManagerProvider = DoubleCheck.provider(new SwitchingProvider<SensorManager>(singletonCImpl, 0));
+      this.particleSystemProvider = DoubleCheck.provider(new SwitchingProvider<ParticleSystem>(singletonCImpl, 1));
     }
 
     @Override
-    public void injectMotionEaseApp(MotionEaseApp arg0) {
+    public void injectMotionEaseApp(MotionEaseApp motionEaseApp) {
     }
 
     @Override
@@ -562,6 +567,9 @@ public final class DaggerMotionEaseApp_HiltComponents_SingletonC {
         switch (id) {
           case 0: // android.hardware.SensorManager 
           return (T) AppModule_ProvideSensorManagerFactory.provideSensorManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+
+          case 1: // com.motionease.overlay.particle.ParticleSystem 
+          return (T) new ParticleSystem();
 
           default: throw new AssertionError(id);
         }

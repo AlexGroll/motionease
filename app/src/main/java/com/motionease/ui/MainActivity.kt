@@ -23,11 +23,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         setupVehicleSelector()
         setupSliders()
         setupSwitch()
-
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
@@ -35,17 +33,23 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupVehicleSelector() {
         val vehicles = listOf(
-            VehicleType.CAR to "Auto",
-            VehicleType.TRAIN to "Treno",
-            VehicleType.BUS to "Bus",
-            VehicleType.SHIP to "Nave",
-            VehicleType.AIRPLANE to "Aereo"
+            VehicleType.CAR to "🚗 Auto",
+            VehicleType.TRAIN to "🚆 Treno",
+            VehicleType.BUS to "🚌 Bus",
+            VehicleType.SHIP to "🚢 Nave",
+            VehicleType.AIRPLANE to "✈️ Aereo"
         )
         vehicles.forEach { (type, label) ->
             val chip = Chip(this).apply {
                 text = label
                 isCheckable = true
                 isChecked = type == selectedVehicle
+                setTextColor(android.graphics.Color.WHITE)
+                chipBackgroundColor = android.content.res.ColorStateList.valueOf(
+                    if (type == selectedVehicle) 0x40FFFFFF.toInt() else 0x15FFFFFF.toInt()
+                )
+                chipStrokeColor = android.content.res.ColorStateList.valueOf(0x30FFFFFF.toInt())
+                chipStrokeWidth = 1f
                 setOnCheckedChangeListener { _, checked ->
                     if (checked) {
                         selectedVehicle = type
@@ -60,6 +64,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupSliders() {
         binding.seekIntensity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, progress: Int, fromUser: Boolean) {
+                binding.tvIntensity.text = "%"
                 if (fromUser) sendIntensityUpdate(progress / 100f)
             }
             override fun onStartTrackingTouch(sb: SeekBar) {}
@@ -68,6 +73,7 @@ class MainActivity : AppCompatActivity() {
 
         binding.seekInertia.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, progress: Int, fromUser: Boolean) {
+                binding.tvInertia.text = if (progress < 33) "Immediato" else if (progress < 66) "Bilanciato" else "Fluido"
                 if (fromUser) sendInertiaUpdate(progress / 100f)
             }
             override fun onStartTrackingTouch(sb: SeekBar) {}
