@@ -4,7 +4,7 @@
             "outputFile": "com.motionease.app-mergeDebugResources-31:/values-v16/values-v16.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\4ef2cba1dc3850cacf830bd81e3e6469\\transformed\\core-1.12.0\\res\\values-v16\\values-v16.xml",
+                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\ae005141d4b7a46ffd6623df79dcd879\\transformed\\core-1.12.0\\res\\values-v16\\values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\c4fab6a0e768d054cd3e34c14aa3aaaf\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
+                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\9e77d1c7caca5483387dde3fce318a13\\transformed\\appcompat-1.6.1\\res\\values-v16\\values-v16.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

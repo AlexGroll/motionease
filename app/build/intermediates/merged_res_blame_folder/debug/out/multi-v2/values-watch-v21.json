@@ -4,7 +4,7 @@
             "outputFile": "com.motionease.app-mergeDebugResources-31:/values-watch-v21/values-watch-v21.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\c4fab6a0e768d054cd3e34c14aa3aaaf\\transformed\\appcompat-1.6.1\\res\\values-watch-v21\\values-watch-v21.xml",
+                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\9e77d1c7caca5483387dde3fce318a13\\transformed\\appcompat-1.6.1\\res\\values-watch-v21\\values-watch-v21.xml",
                     "from": {
                         "startLines": "2,6,10",
                         "startColumns": "4,4,4",
