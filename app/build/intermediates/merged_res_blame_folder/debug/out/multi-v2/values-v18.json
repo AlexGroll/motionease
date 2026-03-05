@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.motionease.app-mergeDebugResources-31:/values-v18/values-v18.xml",
+            "outputFile": "com.motionease.app-mergeDebugResources-29:/values-v18/values-v18.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\9e77d1c7caca5483387dde3fce318a13\\transformed\\appcompat-1.6.1\\res\\values-v18\\values-v18.xml",
+                    "source": "C:\\Users\\a_pc_\\.gradle\\caches\\transforms-3\\c69f5e169f4812b56a37615277ec7c98\\transformed\\appcompat-1.6.1\\res\\values-v18\\values-v18.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",
