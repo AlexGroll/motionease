@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.app.Service
 import android.content.Intent
 import android.graphics.PixelFormat
+import android.os.Build
 import android.os.IBinder
 import android.view.WindowManager
 import androidx.core.app.NotificationCompat
@@ -29,7 +30,7 @@ class OverlayService : Service() {
 
     private var currentProfile = VehicleProfile.defaults[VehicleType.CAR]!!
     private var intensity = 1f
-    private var inertia = 0.5f   // default: medio
+    private var inertia = 0.5f
 
     companion object {
         const val CHANNEL_ID = "motionease_overlay"
@@ -78,7 +79,12 @@ class OverlayService : Service() {
         when (intent?.action) {
             ACTION_STOP -> stopSelf()
             ACTION_UPDATE_PROFILE -> {
-                val type = intent.getSerializableExtra(EXTRA_VEHICLE_TYPE) as? VehicleType
+                val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getSerializableExtra(EXTRA_VEHICLE_TYPE, VehicleType::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getSerializableExtra(EXTRA_VEHICLE_TYPE) as? VehicleType
+                }
                 type?.let { currentProfile = VehicleProfile.defaults[it]!! }
             }
             ACTION_UPDATE_INTENSITY -> {

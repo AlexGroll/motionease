@@ -1,0 +1,23 @@
+R_DEF: Internal format may change without notice
+local
+color black
+color purple_500
+color purple_700
+color white
+id btnSave
+id btnSettings
+id paletteSelector
+id seekInertia
+id seekIntensity
+id seekOpacity
+id seekParticleCount
+id seekSize
+id shapeSelector
+id switchOverlay
+id tvSubtitle
+id tvTitle
+id vehicleSelector
+layout activity_main
+layout activity_settings
+string app_name
+style Theme.MotionEase

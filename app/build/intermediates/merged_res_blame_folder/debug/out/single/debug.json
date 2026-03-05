@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.motionease.app-merged_res-33:/layout_activity_main.xml.flat",
+        "source": "com.motionease.app-main-35:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.motionease.app-merged_res-33:/layout_activity_settings.xml.flat",
+        "source": "com.motionease.app-main-35:/layout/activity_settings.xml"
+    }
+]
