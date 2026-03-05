@@ -39,8 +39,7 @@ class ParticleSystem @Inject constructor() {
     fun draw(canvas: Canvas) {
         val colors = palette.colors
         particles.forEachIndexed { i, p ->
-            val hexColor = colors[i % colors.size]
-            val baseColor = Color.parseColor(hexColor)
+            val baseColor = colors[i % colors.size]
             val alpha = (opacity * 255).toInt()
             paint.color = Color.argb(alpha, Color.red(baseColor), Color.green(baseColor), Color.blue(baseColor))
             paint.style = Paint.Style.FILL

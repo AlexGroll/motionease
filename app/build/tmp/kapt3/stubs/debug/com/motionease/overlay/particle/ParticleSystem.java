@@ -3,7 +3,6 @@ package com.motionease.overlay.particle;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
-import android.graphics.Path;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
