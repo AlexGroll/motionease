@@ -1,13 +1,21 @@
 package com.motionease.overlay.particle
 
 data class Particle(
-    var x: Float = 0f,
-    var y: Float = 0f,
-    var size: Float = 6f,
-    var opacity: Float = 0.15f,
-    var color: Int = 0xFFFFFFFF.toInt(),
-    var shape: ParticleShape = ParticleShape.CIRCLE,
-    var velocityX: Float = 0f,
-    var velocityY: Float = 0f,
-    var rotation: Float = 0f
-)
+    var x: Float,
+    var y: Float,
+    var vx: Float,
+    var vy: Float,
+    val screenW: Float,
+    val screenH: Float
+) {
+    companion object {
+        fun random(w: Int, h: Int, size: Float) = Particle(
+            x = (0..w).random().toFloat(),
+            y = (0..h).random().toFloat(),
+            vx = ((-3)..3).random().toFloat() * 0.3f,
+            vy = ((-3)..3).random().toFloat() * 0.3f,
+            screenW = w.toFloat(),
+            screenH = h.toFloat()
+        )
+    }
+}

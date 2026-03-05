@@ -14,6 +14,9 @@ import com.motionease.core.motion.MotionProcessor
 import com.motionease.core.profile.VehicleProfile
 import com.motionease.core.profile.VehicleType
 import com.motionease.core.sensor.SensorReader
+import com.motionease.overlay.particle.ColorPalette
+import com.motionease.overlay.particle.ParticleShape
+import com.motionease.overlay.particle.ParticleSystem
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.*
 import javax.inject.Inject
@@ -23,6 +26,7 @@ class OverlayService : Service() {
 
     @Inject lateinit var sensorReader: SensorReader
     @Inject lateinit var motionProcessor: MotionProcessor
+    @Inject lateinit var particleSystem: ParticleSystem
 
     private lateinit var windowManager: WindowManager
     private lateinit var overlayView: MotionOverlayView
@@ -38,9 +42,15 @@ class OverlayService : Service() {
         const val ACTION_UPDATE_PROFILE = "com.motionease.UPDATE_PROFILE"
         const val ACTION_UPDATE_INTENSITY = "com.motionease.UPDATE_INTENSITY"
         const val ACTION_UPDATE_INERTIA = "com.motionease.UPDATE_INERTIA"
+        const val ACTION_UPDATE_PARTICLES = "com.motionease.UPDATE_PARTICLES"
         const val EXTRA_VEHICLE_TYPE = "vehicle_type"
         const val EXTRA_INTENSITY = "intensity"
         const val EXTRA_INERTIA = "inertia"
+        const val EXTRA_SHAPE = "shape"
+        const val EXTRA_PALETTE = "palette"
+        const val EXTRA_OPACITY = "opacity"
+        const val EXTRA_SIZE = "size"
+        const val EXTRA_COUNT = "count"
     }
 
     override fun onCreate() {
@@ -53,7 +63,9 @@ class OverlayService : Service() {
 
     private fun setupOverlay() {
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
-        overlayView = MotionOverlayView(this)
+        overlayView = MotionOverlayView(this).apply {
+            particleSystem = this@OverlayService.particleSystem
+        }
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
@@ -87,11 +99,27 @@ class OverlayService : Service() {
                 }
                 type?.let { currentProfile = VehicleProfile.defaults[it]!! }
             }
-            ACTION_UPDATE_INTENSITY -> {
-                intensity = intent.getFloatExtra(EXTRA_INTENSITY, 1f)
-            }
-            ACTION_UPDATE_INERTIA -> {
-                inertia = intent.getFloatExtra(EXTRA_INERTIA, 0.5f)
+            ACTION_UPDATE_INTENSITY -> intensity = intent.getFloatExtra(EXTRA_INTENSITY, 1f)
+            ACTION_UPDATE_INERTIA -> inertia = intent.getFloatExtra(EXTRA_INERTIA, 0.5f)
+            ACTION_UPDATE_PARTICLES -> {
+                val shape = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getSerializableExtra(EXTRA_SHAPE, ParticleShape::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getSerializableExtra(EXTRA_SHAPE) as? ParticleShape
+                }
+                val palette = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    intent.getSerializableExtra(EXTRA_PALETTE, ColorPalette::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    intent.getSerializableExtra(EXTRA_PALETTE) as? ColorPalette
+                }
+                shape?.let { particleSystem.shape = it }
+                palette?.let { particleSystem.palette = it }
+                particleSystem.opacity = intent.getFloatExtra(EXTRA_OPACITY, 0.8f)
+                particleSystem.size = intent.getFloatExtra(EXTRA_SIZE, 12f)
+                particleSystem.particleCount = intent.getIntExtra(EXTRA_COUNT, 12)
+                overlayView.particleSystem = particleSystem
             }
         }
         return START_STICKY

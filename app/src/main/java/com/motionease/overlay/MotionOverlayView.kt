@@ -2,33 +2,32 @@ package com.motionease.overlay
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.PixelFormat
+import android.graphics.Color
+import android.graphics.Paint
 import android.view.View
 import com.motionease.core.motion.MotionState
-import com.motionease.overlay.particle.ParticleRenderer
 import com.motionease.overlay.particle.ParticleSystem
 
 class MotionOverlayView(context: Context) : View(context) {
 
-    private val particleSystem = ParticleSystem()
-    private val renderer = ParticleRenderer()
-    private var motionState = MotionState()
+    var particleSystem: ParticleSystem? = null
+    private var motionX = 0f
+    private var motionY = 0f
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        particleSystem.init(w, h)
+        particleSystem?.initialize(w, h)
+    }
+
+    fun updateMotion(state: MotionState) {
+        motionX = state.offsetX * 15f
+        motionY = state.offsetY * 15f
+        particleSystem?.update(motionX, motionY)
+        postInvalidateOnAnimation()
     }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        particleSystem.update(motionState)
-        particleSystem.getParticles().forEach { renderer.draw(canvas, it) }
-        postInvalidateOnAnimation()
+        particleSystem?.draw(canvas)
     }
-
-    fun updateMotion(state: MotionState) {
-        motionState = state
-    }
-
-    fun getParticleSystem() = particleSystem
 }

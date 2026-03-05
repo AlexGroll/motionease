@@ -1,69 +1,50 @@
 package com.motionease.overlay.particle
 
-import com.motionease.core.motion.MotionState
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Path
 import javax.inject.Inject
+import javax.inject.Singleton
 
+@Singleton
 class ParticleSystem @Inject constructor() {
+
     private val particles = mutableListOf<Particle>()
-    private var screenWidth = 1080f
-    private var screenHeight = 1920f
+    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    var shape: ParticleShape = ParticleShape.CIRCLE
-    var palette: ColorPalette = ColorPalette.PASTEL
-    var count: Int = 12
-    var baseOpacity: Float = 0.15f
-    var baseSize: Float = 6f
+    var particleCount = 12
+    var shape = ParticleShape.CIRCLE
+    var palette = ColorPalette.PASTEL
+    var opacity = 0.8f
+    var size = 12f
 
-    fun init(width: Int, height: Int) {
-        screenWidth = width.toFloat()
-        screenHeight = height.toFloat()
+    fun initialize(width: Int, height: Int) {
         particles.clear()
-        repeat(count) { particles.add(createParticle()) }
-    }
-
-    private fun createParticle(): Particle {
-        val color = palette.colors.random()
-        return Particle(
-            x = (Math.random() * screenWidth).toFloat(),
-            y = (Math.random() * screenHeight).toFloat(),
-            size = baseSize + (Math.random() * 4).toFloat(),
-            opacity = baseOpacity,
-            color = color,
-            shape = shape,
-            rotation = (Math.random() * 360).toFloat()
-        )
-    }
-
-    fun update(motionState: MotionState) {
-        particles.forEach { p ->
-            if (motionState.isActive) {
-                p.velocityX = p.velocityX * 0.85f + motionState.offsetX * 0.15f
-                p.velocityY = p.velocityY * 0.85f + motionState.offsetY * 0.15f
-            } else {
-                p.velocityX *= 0.9f
-                p.velocityY *= 0.9f
-            }
-            p.x += p.velocityX
-            p.y += p.velocityY
-            p.rotation += 1.5f
-
-            // Wrap around screen edges
-            if (p.x < -50f) p.x = screenWidth + 50f
-            if (p.x > screenWidth + 50f) p.x = -50f
-            if (p.y < -50f) p.y = screenHeight + 50f
-            if (p.y > screenHeight + 50f) p.y = -50f
+        repeat(particleCount) {
+            particles.add(Particle.random(width, height, size))
         }
     }
 
-    fun getParticles(): List<Particle> = particles
+    fun update(motionX: Float, motionY: Float) {
+        particles.forEach { p ->
+            p.x += motionX * 3f + p.vx
+            p.y += motionY * 3f + p.vy
+            if (p.x < 0) p.x += p.screenW
+            if (p.x > p.screenW) p.x -= p.screenW
+            if (p.y < 0) p.y += p.screenH
+            if (p.y > p.screenH) p.y -= p.screenH
+        }
+    }
 
-    fun applySettings(shape: ParticleShape, palette: ColorPalette, count: Int, opacity: Float, size: Float) {
-        this.shape = shape
-        this.palette = palette
-        this.count = count
-        this.baseOpacity = opacity
-        this.baseSize = size
-        particles.clear()
-        repeat(count) { particles.add(createParticle()) }
+    fun draw(canvas: Canvas) {
+        val colors = palette.colors
+        particles.forEachIndexed { i, p ->
+            val color = Color.parseColor(colors[i % colors.size])
+            paint.color = Color.argb((opacity * 255).toInt(),
+                Color.red(color), Color.green(color), Color.blue(color))
+            paint.style = Paint.Style.FILL
+            ParticleRenderer.draw(canvas, paint, p, shape, size)
+        }
     }
 }
