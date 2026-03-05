@@ -7,7 +7,6 @@ import android.provider.Settings
 import android.widget.SeekBar
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.chip.Chip
 import com.motionease.databinding.ActivityMainBinding
 import com.motionease.core.profile.VehicleType
 import com.motionease.overlay.OverlayService
@@ -18,6 +17,7 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private var selectedVehicle = VehicleType.CAR
+    private var overlayActive = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,31 +33,44 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupVehicleSelector() {
         val vehicles = listOf(
-            VehicleType.CAR to "🚗 Auto",
-            VehicleType.TRAIN to "🚆 Treno",
-            VehicleType.BUS to "🚌 Bus",
-            VehicleType.SHIP to "🚢 Nave",
-            VehicleType.AIRPLANE to "✈️ Aereo"
+            VehicleType.CAR to "Auto",
+            VehicleType.TRAIN to "Treno",
+            VehicleType.BUS to "Bus",
+            VehicleType.SHIP to "Nave",
+            VehicleType.AIRPLANE to "Aereo"
         )
         vehicles.forEach { (type, label) ->
-            val chip = Chip(this).apply {
+            val chip = android.widget.Button(this).apply {
                 text = label
-                isCheckable = true
-                isChecked = type == selectedVehicle
                 setTextColor(android.graphics.Color.WHITE)
-                chipBackgroundColor = android.content.res.ColorStateList.valueOf(
-                    if (type == selectedVehicle) 0x40FFFFFF.toInt() else 0x15FFFFFF.toInt()
-                )
-                chipStrokeColor = android.content.res.ColorStateList.valueOf(0x30FFFFFF.toInt())
-                chipStrokeWidth = 1f
-                setOnCheckedChangeListener { _, checked ->
-                    if (checked) {
-                        selectedVehicle = type
-                        sendVehicleUpdate(type)
-                    }
+                textSize = 13f
+                background = if (type == selectedVehicle)
+                    resources.getDrawable(com.motionease.R.drawable.bg_chip_selected, theme)
+                else
+                    resources.getDrawable(com.motionease.R.drawable.bg_chip_normal, theme)
+                setPadding(40, 24, 40, 24)
+                setOnClickListener {
+                    selectedVehicle = type
+                    updateChipSelection()
+                    if (overlayActive) sendVehicleUpdate(type)
                 }
+                tag = type
             }
-            binding.vehicleSelector.addView(chip)
+            binding.vehicleSelector.addView(chip, android.view.ViewGroup.LayoutParams(
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+            ))
+        }
+    }
+
+    private fun updateChipSelection() {
+        for (i in 0 until binding.vehicleSelector.childCount) {
+            val btn = binding.vehicleSelector.getChildAt(i) as android.widget.Button
+            val type = btn.tag as VehicleType
+            btn.background = if (type == selectedVehicle)
+                resources.getDrawable(com.motionease.R.drawable.bg_chip_selected, theme)
+            else
+                resources.getDrawable(com.motionease.R.drawable.bg_chip_normal, theme)
         }
     }
 
@@ -65,7 +78,7 @@ class MainActivity : AppCompatActivity() {
         binding.seekIntensity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, progress: Int, fromUser: Boolean) {
                 binding.tvIntensity.text = "%"
-                if (fromUser) sendIntensityUpdate(progress / 100f)
+                if (fromUser && overlayActive) sendIntensityUpdate(progress / 100f)
             }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
@@ -73,8 +86,12 @@ class MainActivity : AppCompatActivity() {
 
         binding.seekInertia.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, progress: Int, fromUser: Boolean) {
-                binding.tvInertia.text = if (progress < 33) "Immediato" else if (progress < 66) "Bilanciato" else "Fluido"
-                if (fromUser) sendInertiaUpdate(progress / 100f)
+                binding.tvInertia.text = when {
+                    progress < 33 -> "Immediato"
+                    progress < 66 -> "Bilanciato"
+                    else -> "Fluido"
+                }
+                if (fromUser && overlayActive) sendInertiaUpdate(progress / 100f)
             }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
@@ -89,9 +106,12 @@ class MainActivity : AppCompatActivity() {
                     startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:")))
                     binding.switchOverlay.isChecked = false
                 } else {
+                    overlayActive = true
                     startService(Intent(this, OverlayService::class.java))
+                    sendVehicleUpdate(selectedVehicle)
                 }
             } else {
+                overlayActive = false
                 startService(Intent(this, OverlayService::class.java).apply {
                     action = OverlayService.ACTION_STOP
                 })

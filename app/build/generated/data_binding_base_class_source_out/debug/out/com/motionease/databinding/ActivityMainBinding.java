@@ -4,15 +4,16 @@ package com.motionease.databinding;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.viewbinding.ViewBinding;
 import androidx.viewbinding.ViewBindings;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.switchmaterial.SwitchMaterial;
+import com.google.android.material.chip.ChipGroup;
 import com.motionease.R;
 import java.lang.NullPointerException;
 import java.lang.Override;
@@ -20,7 +21,7 @@ import java.lang.String;
 
 public final class ActivityMainBinding implements ViewBinding {
   @NonNull
-  private final LinearLayout rootView;
+  private final ScrollView rootView;
 
   @NonNull
   public final MaterialButton btnSettings;
@@ -32,34 +33,34 @@ public final class ActivityMainBinding implements ViewBinding {
   public final SeekBar seekIntensity;
 
   @NonNull
-  public final SwitchMaterial switchOverlay;
+  public final SwitchCompat switchOverlay;
 
   @NonNull
-  public final TextView tvSubtitle;
+  public final TextView tvInertia;
 
   @NonNull
-  public final TextView tvTitle;
+  public final TextView tvIntensity;
 
   @NonNull
-  public final LinearLayout vehicleSelector;
+  public final ChipGroup vehicleSelector;
 
-  private ActivityMainBinding(@NonNull LinearLayout rootView, @NonNull MaterialButton btnSettings,
+  private ActivityMainBinding(@NonNull ScrollView rootView, @NonNull MaterialButton btnSettings,
       @NonNull SeekBar seekInertia, @NonNull SeekBar seekIntensity,
-      @NonNull SwitchMaterial switchOverlay, @NonNull TextView tvSubtitle,
-      @NonNull TextView tvTitle, @NonNull LinearLayout vehicleSelector) {
+      @NonNull SwitchCompat switchOverlay, @NonNull TextView tvInertia,
+      @NonNull TextView tvIntensity, @NonNull ChipGroup vehicleSelector) {
     this.rootView = rootView;
     this.btnSettings = btnSettings;
     this.seekInertia = seekInertia;
     this.seekIntensity = seekIntensity;
     this.switchOverlay = switchOverlay;
-    this.tvSubtitle = tvSubtitle;
-    this.tvTitle = tvTitle;
+    this.tvInertia = tvInertia;
+    this.tvIntensity = tvIntensity;
     this.vehicleSelector = vehicleSelector;
   }
 
   @Override
   @NonNull
-  public LinearLayout getRoot() {
+  public ScrollView getRoot() {
     return rootView;
   }
 
@@ -103,31 +104,31 @@ public final class ActivityMainBinding implements ViewBinding {
       }
 
       id = R.id.switchOverlay;
-      SwitchMaterial switchOverlay = ViewBindings.findChildViewById(rootView, id);
+      SwitchCompat switchOverlay = ViewBindings.findChildViewById(rootView, id);
       if (switchOverlay == null) {
         break missingId;
       }
 
-      id = R.id.tvSubtitle;
-      TextView tvSubtitle = ViewBindings.findChildViewById(rootView, id);
-      if (tvSubtitle == null) {
+      id = R.id.tvInertia;
+      TextView tvInertia = ViewBindings.findChildViewById(rootView, id);
+      if (tvInertia == null) {
         break missingId;
       }
 
-      id = R.id.tvTitle;
-      TextView tvTitle = ViewBindings.findChildViewById(rootView, id);
-      if (tvTitle == null) {
+      id = R.id.tvIntensity;
+      TextView tvIntensity = ViewBindings.findChildViewById(rootView, id);
+      if (tvIntensity == null) {
         break missingId;
       }
 
       id = R.id.vehicleSelector;
-      LinearLayout vehicleSelector = ViewBindings.findChildViewById(rootView, id);
+      ChipGroup vehicleSelector = ViewBindings.findChildViewById(rootView, id);
       if (vehicleSelector == null) {
         break missingId;
       }
 
-      return new ActivityMainBinding((LinearLayout) rootView, btnSettings, seekInertia,
-          seekIntensity, switchOverlay, tvSubtitle, tvTitle, vehicleSelector);
+      return new ActivityMainBinding((ScrollView) rootView, btnSettings, seekInertia, seekIntensity,
+          switchOverlay, tvInertia, tvIntensity, vehicleSelector);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

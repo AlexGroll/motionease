@@ -43,7 +43,7 @@ class ParticleSystem @Inject constructor() {
             val alpha = (opacity * 255).toInt()
             paint.color = Color.argb(alpha, Color.red(baseColor), Color.green(baseColor), Color.blue(baseColor))
             paint.style = Paint.Style.FILL
-            canvas.drawCircle(p.x, p.y, size, paint)
+            ParticleRenderer.draw(canvas, paint, p, shape, size)
         }
     }
 }
