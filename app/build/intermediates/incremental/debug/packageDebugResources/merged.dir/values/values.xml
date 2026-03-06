@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="app_name">MotionEase</string>
+    <style name="SliderTheme" parent="Theme.Material3.Dark">
+        <item name="colorPrimary">#2AD4E8</item>
+        <item name="colorControlNormal">#302AD4E8</item>
+    </style>
+    <style name="SwitchTheme" parent="Theme.Material3.Dark">
+        <item name="colorPrimary">#2AD4E8</item>
+        <item name="colorSurface">#1A2AD4E8</item>
+    </style>
+    <style name="Theme.MotionEase" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#2AD4E8</item>
+        <item name="colorPrimaryVariant">#1A87A0</item>
+        <item name="colorOnPrimary">#000000</item>
+        <item name="android:windowBackground">#050508</item>
+        <item name="android:statusBarColor">#050508</item>
+        <item name="android:navigationBarColor">#050508</item>
+    </style>
+</resources>
