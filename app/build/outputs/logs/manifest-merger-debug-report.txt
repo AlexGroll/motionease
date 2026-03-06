@@ -101,6 +101,8 @@ MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\a_pc_\.gradle\cach
 		ADDED from [androidx.core:core:1.12.0] C:\Users\a_pc_\.gradle\caches\transforms-3\9951a228f14da0cda5050ba0c57db99f\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
 	android:label
 		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:12:9-35
+	android:icon
+		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:10:18-52
 	android:theme
 		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:13:9-48
 	android:name
