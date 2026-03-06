@@ -13,7 +13,6 @@
         android:paddingTop="64dp"
         android:paddingBottom="48dp">
 
-        <!-- Header -->
         <ImageView
             android:layout_width="52dp"
             android:layout_height="52dp"
@@ -46,7 +45,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
+            android:paddingHorizontal="16dp"
             android:paddingVertical="18dp"
             android:layout_marginBottom="16dp">
 
@@ -64,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical"/>
+                android:weightSum="6"/>
         </LinearLayout>
 
         <!-- Palette -->
@@ -73,7 +72,7 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_glass_card"
             android:orientation="vertical"
-            android:paddingHorizontal="20dp"
+            android:paddingHorizontal="16dp"
             android:paddingVertical="18dp"
             android:layout_marginBottom="16dp">
 
@@ -91,7 +90,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
-                android:gravity="center_vertical"/>
+                android:weightSum="6"/>
         </LinearLayout>
 
         <!-- Sliders -->
@@ -109,92 +108,50 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginBottom="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="PARTICELLE"
-                    android:textSize="11sp"
-                    android:textColor="#60FFFFFF"
-                    android:letterSpacing="0.15"/>
-                <TextView
-                    android:id="@+id/tvParticleCount"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="12"
-                    android:textSize="11sp"
-                    android:textColor="#802AD4E8"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="PARTICELLE"
+                    android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
+                <TextView android:id="@+id/tvParticleCount" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="12"
+                    android:textSize="11sp" android:textColor="#802AD4E8"/>
             </LinearLayout>
-            <SeekBar
-                android:id="@+id/seekParticleCount"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:max="18"
-                android:progress="6"
-                android:theme="@style/SliderTheme"
-                android:layout_marginBottom="20dp"/>
+            <SeekBar android:id="@+id/seekParticleCount" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:max="18" android:progress="6"
+                android:theme="@style/SliderTheme" android:layout_marginBottom="20dp"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginBottom="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="TRASPARENZA"
-                    android:textSize="11sp"
-                    android:textColor="#60FFFFFF"
-                    android:letterSpacing="0.15"/>
-                <TextView
-                    android:id="@+id/tvOpacity"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="80%"
-                    android:textSize="11sp"
-                    android:textColor="#802AD4E8"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="TRASPARENZA"
+                    android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
+                <TextView android:id="@+id/tvOpacity" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="80%"
+                    android:textSize="11sp" android:textColor="#802AD4E8"/>
             </LinearLayout>
-            <SeekBar
-                android:id="@+id/seekOpacity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:max="95"
-                android:progress="75"
-                android:theme="@style/SliderTheme"
-                android:layout_marginBottom="20dp"/>
+            <SeekBar android:id="@+id/seekOpacity" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:max="95" android:progress="75"
+                android:theme="@style/SliderTheme" android:layout_marginBottom="20dp"/>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:layout_marginBottom="8dp">
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="DIMENSIONE"
-                    android:textSize="11sp"
-                    android:textColor="#60FFFFFF"
-                    android:letterSpacing="0.15"/>
-                <TextView
-                    android:id="@+id/tvSize"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="10dp"
-                    android:textSize="11sp"
-                    android:textColor="#802AD4E8"/>
+                <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:text="DIMENSIONE"
+                    android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
+                <TextView android:id="@+id/tvSize" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:text="10dp"
+                    android:textSize="11sp" android:textColor="#802AD4E8"/>
             </LinearLayout>
-            <SeekBar
-                android:id="@+id/seekSize"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:max="20"
-                android:progress="6"
+            <SeekBar android:id="@+id/seekSize" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:max="20" android:progress="6"
                 android:theme="@style/SliderTheme"/>
         </LinearLayout>
 
-        <!-- Save Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
