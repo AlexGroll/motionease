@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.motionease.R
@@ -34,24 +35,23 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
     private fun makeShapeButton(iconRes: Int, label: String, isSelected: Boolean, onClick: () -> Unit): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = android.view.Gravity.CENTER
+            gravity = Gravity.CENTER
             background = if (isSelected)
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(8, 20, 8, 16)
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).also {
-                it.marginEnd = 6; it.marginStart = 6; it.bottomMargin = 10
-            }
+            setPadding(dp(8), dp(18), dp(8), dp(14))
             setOnClickListener { onClick() }
             addView(ImageView(context).apply {
                 setImageResource(iconRes)
-                layoutParams = LinearLayout.LayoutParams(44, 44).also {
-                    it.bottomMargin = 10
-                    it.gravity = android.view.Gravity.CENTER_HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(dp(36), dp(36)).also {
+                    it.bottomMargin = dp(8)
+                    it.gravity = Gravity.CENTER_HORIZONTAL
                 }
                 setColorFilter(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
             })
@@ -59,7 +59,7 @@ class SettingsActivity : AppCompatActivity() {
                 text = label
                 textSize = 12f
                 setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
-                gravity = android.view.Gravity.CENTER
+                gravity = Gravity.CENTER
             })
         }
     }
@@ -67,27 +67,24 @@ class SettingsActivity : AppCompatActivity() {
     private fun makePaletteButton(palette: ColorPalette, label: String, isSelected: Boolean, onClick: () -> Unit): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = android.view.Gravity.CENTER
+            gravity = Gravity.CENTER
             background = if (isSelected)
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(8, 18, 8, 14)
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).also {
-                it.marginEnd = 6; it.marginStart = 6; it.bottomMargin = 10
-            }
+            setPadding(dp(8), dp(16), dp(8), dp(12))
             setOnClickListener { onClick() }
             addView(LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
-                gravity = android.view.Gravity.CENTER
+                gravity = Gravity.CENTER
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).also { it.bottomMargin = 10 }
+                ).also { it.bottomMargin = dp(8) }
                 palette.colors.take(4).forEach { color ->
                     addView(android.view.View(context).apply {
                         background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
-                        layoutParams = LinearLayout.LayoutParams(14, 14).also { it.marginEnd = 4 }
+                        layoutParams = LinearLayout.LayoutParams(dp(12), dp(12)).also { it.marginEnd = dp(3) }
                     })
                 }
             })
@@ -95,27 +92,39 @@ class SettingsActivity : AppCompatActivity() {
                 text = label
                 textSize = 12f
                 setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
-                gravity = android.view.Gravity.CENTER
+                gravity = Gravity.CENTER
             })
         }
     }
 
-    private fun addTwoRowGrid(container: LinearLayout, items: List<() -> LinearLayout>) {
-        val row1 = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            weightSum = 3f
+    private fun buildGrid(container: LinearLayout, count: Int, builder: (Int) -> LinearLayout) {
+        container.removeAllViews()
+        val screenWidth = resources.displayMetrics.widthPixels
+        val padding = dp(32) // container horizontal padding
+        val gap = dp(8)
+        val itemWidth = (screenWidth - padding - gap * 2) / 3
+
+        for (row in 0..1) {
+            val rowLayout = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).also { it.bottomMargin = dp(8) }
+            }
+            for (col in 0..2) {
+                val index = row * 3 + col
+                if (index < count) {
+                    val btn = builder(index).apply {
+                        layoutParams = LinearLayout.LayoutParams(itemWidth, LinearLayout.LayoutParams.WRAP_CONTENT).also {
+                            if (col < 2) it.marginEnd = dp(8)
+                        }
+                    }
+                    rowLayout.addView(btn)
+                }
+            }
+            container.addView(rowLayout)
         }
-        val row2 = LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL
-            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            weightSum = 3f
-        }
-        items.forEachIndexed { i, item ->
-            if (i < 3) row1.addView(item()) else row2.addView(item())
-        }
-        container.addView(row1)
-        container.addView(row2)
     }
 
     private fun setupShapeSelector() {
@@ -128,10 +137,10 @@ class SettingsActivity : AppCompatActivity() {
             Triple(ParticleShape.TRIANGLE,  R.drawable.ic_triangle,  "Triangoli")
         )
         fun refresh() {
-            binding.shapeSelector.removeAllViews()
-            addTwoRowGrid(binding.shapeSelector, shapes.map { (shape, icon, label) ->
-                { makeShapeButton(icon, label, shape == selectedShape) { selectedShape = shape; refresh() } }
-            })
+            buildGrid(binding.shapeSelector, shapes.size) { i ->
+                val (shape, icon, label) = shapes[i]
+                makeShapeButton(icon, label, shape == selectedShape) { selectedShape = shape; refresh() }
+            }
         }
         refresh()
     }
@@ -143,10 +152,10 @@ class SettingsActivity : AppCompatActivity() {
             ColorPalette.GALAXY to "Galassia", ColorPalette.WINTER to "Inverno"
         )
         fun refresh() {
-            binding.paletteSelector.removeAllViews()
-            addTwoRowGrid(binding.paletteSelector, palettes.map { (palette, label) ->
-                { makePaletteButton(palette, label, palette == selectedPalette) { selectedPalette = palette; refresh() } }
-            })
+            buildGrid(binding.paletteSelector, palettes.size) { i ->
+                val (palette, label) = palettes[i]
+                makePaletteButton(palette, label, palette == selectedPalette) { selectedPalette = palette; refresh() }
+            }
         }
         refresh()
     }
