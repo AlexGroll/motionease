@@ -42,23 +42,25 @@ class SettingsActivity : AppCompatActivity() {
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(24, 20, 24, 16)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).also { it.marginEnd = 10; it.bottomMargin = 10 }
+            setPadding(8, 16, 8, 14)
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).also {
+                it.marginEnd = 6
+                it.marginStart = 6
+            }
             setOnClickListener { onClick() }
         }
-        val icon = android.widget.ImageView(this).apply {
+        val icon = ImageView(this).apply {
             setImageResource(iconRes)
-            layoutParams = LinearLayout.LayoutParams(40, 40).also { it.bottomMargin = 8 }
-            setColorFilter(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#80FFFFFF"))
+            layoutParams = LinearLayout.LayoutParams(36, 36).also {
+                it.bottomMargin = 8
+                it.gravity = android.view.Gravity.CENTER_HORIZONTAL
+            }
+            setColorFilter(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
         }
         val text = TextView(this).apply {
             text = label
-            textSize = 11f
-            setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#80FFFFFF"))
-            letterSpacing = 0.03f
+            textSize = 10f
+            setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
             gravity = android.view.Gravity.CENTER
         }
         container.addView(icon)
@@ -74,15 +76,13 @@ class SettingsActivity : AppCompatActivity() {
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(20, 16, 20, 14)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-            ).also { it.marginEnd = 10; it.bottomMargin = 10 }
+            setPadding(8, 14, 8, 12)
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).also {
+                it.marginEnd = 6
+                it.marginStart = 6
+            }
             setOnClickListener { onClick() }
         }
-
-        // Row of color dots
         val dotsRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = android.view.Gravity.CENTER
@@ -93,21 +93,18 @@ class SettingsActivity : AppCompatActivity() {
         }
         palette.colors.take(4).forEach { color ->
             val dot = android.view.View(this).apply {
-                val circle = GradientDrawable().apply {
+                background = GradientDrawable().apply {
                     shape = GradientDrawable.OVAL
                     setColor(color)
                 }
-                background = circle
-                layoutParams = LinearLayout.LayoutParams(14, 14).also { it.marginEnd = 4 }
+                layoutParams = LinearLayout.LayoutParams(12, 12).also { it.marginEnd = 3 }
             }
             dotsRow.addView(dot)
         }
-
         val text = TextView(this).apply {
             text = label
-            textSize = 11f
-            setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#80FFFFFF"))
-            letterSpacing = 0.03f
+            textSize = 10f
+            setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
             gravity = android.view.Gravity.CENTER
         }
         container.addView(dotsRow)
@@ -127,12 +124,9 @@ class SettingsActivity : AppCompatActivity() {
         fun refresh() {
             binding.shapeSelector.removeAllViews()
             shapes.forEach { (shape, icon, label) ->
-                binding.shapeSelector.addView(
-                    makeShapeButton(icon, label, shape == selectedShape) {
-                        selectedShape = shape
-                        refresh()
-                    }
-                )
+                binding.shapeSelector.addView(makeShapeButton(icon, label, shape == selectedShape) {
+                    selectedShape = shape; refresh()
+                })
             }
         }
         refresh()
@@ -140,22 +134,16 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupPaletteSelector() {
         val palettes = listOf(
-            ColorPalette.PASTEL  to "Pastello",
-            ColorPalette.NEON    to "Neon",
-            ColorPalette.OCEAN   to "Oceano",
-            ColorPalette.SUNSET  to "Tramonto",
-            ColorPalette.GALAXY  to "Galassia",
-            ColorPalette.WINTER  to "Inverno"
+            ColorPalette.PASTEL to "Pastello", ColorPalette.NEON to "Neon",
+            ColorPalette.OCEAN to "Oceano", ColorPalette.SUNSET to "Tramonto",
+            ColorPalette.GALAXY to "Galassia", ColorPalette.WINTER to "Inverno"
         )
         fun refresh() {
             binding.paletteSelector.removeAllViews()
             palettes.forEach { (palette, label) ->
-                binding.paletteSelector.addView(
-                    makePaletteButton(palette, label, palette == selectedPalette) {
-                        selectedPalette = palette
-                        refresh()
-                    }
-                )
+                binding.paletteSelector.addView(makePaletteButton(palette, label, palette == selectedPalette) {
+                    selectedPalette = palette; refresh()
+                })
             }
         }
         refresh()
