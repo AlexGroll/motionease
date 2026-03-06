@@ -4,6 +4,8 @@ color black
 color purple_500
 color purple_700
 color white
+drawable bg_chip_normal
+drawable bg_chip_selected
 drawable bg_glass_button
 drawable bg_glass_card
 drawable bg_glass_circle
@@ -23,6 +25,7 @@ id tvIntensity
 id vehicleSelector
 layout activity_main
 layout activity_settings
+mipmap ic_launcher
 string app_name
 style SliderTheme
 style SwitchTheme

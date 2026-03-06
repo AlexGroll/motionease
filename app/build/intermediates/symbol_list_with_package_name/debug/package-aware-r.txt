@@ -2885,6 +2885,8 @@ drawable abc_textfield_search_material
 drawable abc_vector_test
 drawable avd_hide_password
 drawable avd_show_password
+drawable bg_chip_normal
+drawable bg_chip_selected
 drawable bg_glass_button
 drawable bg_glass_card
 drawable bg_glass_circle
@@ -3652,6 +3654,7 @@ layout select_dialog_item_material
 layout select_dialog_multichoice_material
 layout select_dialog_singlechoice_material
 layout support_simple_spinner_dropdown_item
+mipmap ic_launcher
 plurals mtrl_badge_content_description
 string abc_action_bar_home_description
 string abc_action_bar_up_description

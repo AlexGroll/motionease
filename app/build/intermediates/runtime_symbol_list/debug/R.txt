@@ -2884,6 +2884,8 @@ int drawable abc_textfield_search_material 0x7f070075
 int drawable abc_vector_test 0x7f070076
 int drawable avd_hide_password 0x7f070077
 int drawable avd_show_password 0x7f070078
+int drawable bg_chip_normal 0x7f0700e7
+int drawable bg_chip_selected 0x7f0700e8
 int drawable bg_glass_button 0x7f0700e3
 int drawable bg_glass_card 0x7f0700e4
 int drawable bg_glass_circle 0x7f0700e5
@@ -3651,6 +3653,7 @@ int layout select_dialog_item_material 0x7f0b0069
 int layout select_dialog_multichoice_material 0x7f0b006a
 int layout select_dialog_singlechoice_material 0x7f0b006b
 int layout support_simple_spinner_dropdown_item 0x7f0b006c
+int mipmap ic_launcher 0x7f110000
 int plurals mtrl_badge_content_description 0x7f0d0000
 int string abc_action_bar_home_description 0x7f0e0000
 int string abc_action_bar_up_description 0x7f0e0001
