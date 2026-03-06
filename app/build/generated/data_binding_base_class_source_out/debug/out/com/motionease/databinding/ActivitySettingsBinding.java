@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.viewbinding.ViewBinding;
@@ -39,10 +40,20 @@ public final class ActivitySettingsBinding implements ViewBinding {
   @NonNull
   public final LinearLayout shapeSelector;
 
+  @NonNull
+  public final TextView tvOpacity;
+
+  @NonNull
+  public final TextView tvParticleCount;
+
+  @NonNull
+  public final TextView tvSize;
+
   private ActivitySettingsBinding(@NonNull ScrollView rootView, @NonNull MaterialButton btnSave,
       @NonNull LinearLayout paletteSelector, @NonNull SeekBar seekOpacity,
       @NonNull SeekBar seekParticleCount, @NonNull SeekBar seekSize,
-      @NonNull LinearLayout shapeSelector) {
+      @NonNull LinearLayout shapeSelector, @NonNull TextView tvOpacity,
+      @NonNull TextView tvParticleCount, @NonNull TextView tvSize) {
     this.rootView = rootView;
     this.btnSave = btnSave;
     this.paletteSelector = paletteSelector;
@@ -50,6 +61,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.seekParticleCount = seekParticleCount;
     this.seekSize = seekSize;
     this.shapeSelector = shapeSelector;
+    this.tvOpacity = tvOpacity;
+    this.tvParticleCount = tvParticleCount;
+    this.tvSize = tvSize;
   }
 
   @Override
@@ -115,8 +129,27 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvOpacity;
+      TextView tvOpacity = ViewBindings.findChildViewById(rootView, id);
+      if (tvOpacity == null) {
+        break missingId;
+      }
+
+      id = R.id.tvParticleCount;
+      TextView tvParticleCount = ViewBindings.findChildViewById(rootView, id);
+      if (tvParticleCount == null) {
+        break missingId;
+      }
+
+      id = R.id.tvSize;
+      TextView tvSize = ViewBindings.findChildViewById(rootView, id);
+      if (tvSize == null) {
+        break missingId;
+      }
+
       return new ActivitySettingsBinding((ScrollView) rootView, btnSave, paletteSelector,
-          seekOpacity, seekParticleCount, seekSize, shapeSelector);
+          seekOpacity, seekParticleCount, seekSize, shapeSelector, tvOpacity, tvParticleCount,
+          tvSize);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

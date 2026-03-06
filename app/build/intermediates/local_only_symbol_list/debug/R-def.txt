@@ -9,8 +9,14 @@ drawable bg_chip_selected
 drawable bg_glass_button
 drawable bg_glass_card
 drawable bg_glass_circle
+drawable ic_circle
+drawable ic_heart
 drawable ic_logo
 drawable ic_logo_png
+drawable ic_snowflake
+drawable ic_star
+drawable ic_triangle
+drawable ic_wave
 id btnSave
 id btnSettings
 id paletteSelector
@@ -23,6 +29,9 @@ id shapeSelector
 id switchOverlay
 id tvInertia
 id tvIntensity
+id tvOpacity
+id tvParticleCount
+id tvSize
 id vehicleSelector
 layout activity_main
 layout activity_settings

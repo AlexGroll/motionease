@@ -1,12 +1,10 @@
 package com.motionease.ui
 
 import android.content.Intent
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.SeekBar
-import android.widget.TextView
-import android.widget.Toast
+import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
 import com.motionease.R
 import com.motionease.databinding.ActivitySettingsBinding
@@ -36,7 +34,7 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun makeIconButton(iconRes: Int, label: String, isSelected: Boolean, onClick: () -> Unit): LinearLayout {
+    private fun makeShapeButton(iconRes: Int, label: String, isSelected: Boolean, onClick: () -> Unit): LinearLayout {
         val container = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = android.view.Gravity.CENTER
@@ -44,29 +42,75 @@ class SettingsActivity : AppCompatActivity() {
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(28, 20, 28, 20)
-            val lp = LinearLayout.LayoutParams(
+            setPadding(24, 20, 24, 16)
+            layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            )
-            lp.marginEnd = 10
-            layoutParams = lp
+            ).also { it.marginEnd = 10; it.bottomMargin = 10 }
             setOnClickListener { onClick() }
         }
-        val icon = ImageView(this).apply {
+        val icon = android.widget.ImageView(this).apply {
             setImageResource(iconRes)
-            layoutParams = LinearLayout.LayoutParams(28, 28).also { it.bottomMargin = 6 }
-            if (isSelected) setColorFilter(android.graphics.Color.parseColor("#2AD4E8"))
-            else setColorFilter(android.graphics.Color.parseColor("#80FFFFFF"))
+            layoutParams = LinearLayout.LayoutParams(40, 40).also { it.bottomMargin = 8 }
+            setColorFilter(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#80FFFFFF"))
         }
         val text = TextView(this).apply {
             text = label
-            textSize = 10f
-            setTextColor(if (isSelected) android.graphics.Color.parseColor("#2AD4E8")
-                         else android.graphics.Color.parseColor("#80FFFFFF"))
-            letterSpacing = 0.05f
+            textSize = 11f
+            setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#80FFFFFF"))
+            letterSpacing = 0.03f
+            gravity = android.view.Gravity.CENTER
         }
         container.addView(icon)
+        container.addView(text)
+        return container
+    }
+
+    private fun makePaletteButton(palette: ColorPalette, label: String, isSelected: Boolean, onClick: () -> Unit): LinearLayout {
+        val container = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            background = if (isSelected)
+                resources.getDrawable(R.drawable.bg_chip_selected, theme)
+            else
+                resources.getDrawable(R.drawable.bg_chip_normal, theme)
+            setPadding(20, 16, 20, 14)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).also { it.marginEnd = 10; it.bottomMargin = 10 }
+            setOnClickListener { onClick() }
+        }
+
+        // Row of color dots
+        val dotsRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).also { it.bottomMargin = 8 }
+        }
+        palette.colors.take(4).forEach { color ->
+            val dot = android.view.View(this).apply {
+                val circle = GradientDrawable().apply {
+                    shape = GradientDrawable.OVAL
+                    setColor(color)
+                }
+                background = circle
+                layoutParams = LinearLayout.LayoutParams(14, 14).also { it.marginEnd = 4 }
+            }
+            dotsRow.addView(dot)
+        }
+
+        val text = TextView(this).apply {
+            text = label
+            textSize = 11f
+            setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#80FFFFFF"))
+            letterSpacing = 0.03f
+            gravity = android.view.Gravity.CENTER
+        }
+        container.addView(dotsRow)
         container.addView(text)
         return container
     }
@@ -84,7 +128,7 @@ class SettingsActivity : AppCompatActivity() {
             binding.shapeSelector.removeAllViews()
             shapes.forEach { (shape, icon, label) ->
                 binding.shapeSelector.addView(
-                    makeIconButton(icon, label, shape == selectedShape) {
+                    makeShapeButton(icon, label, shape == selectedShape) {
                         selectedShape = shape
                         refresh()
                     }
@@ -96,18 +140,18 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupPaletteSelector() {
         val palettes = listOf(
-            Triple(ColorPalette.PASTEL,  R.drawable.ic_circle, "Pastello"),
-            Triple(ColorPalette.NEON,    R.drawable.ic_circle, "Neon"),
-            Triple(ColorPalette.OCEAN,   R.drawable.ic_circle, "Oceano"),
-            Triple(ColorPalette.SUNSET,  R.drawable.ic_circle, "Tramonto"),
-            Triple(ColorPalette.GALAXY,  R.drawable.ic_circle, "Galassia"),
-            Triple(ColorPalette.WINTER,  R.drawable.ic_circle, "Inverno")
+            ColorPalette.PASTEL  to "Pastello",
+            ColorPalette.NEON    to "Neon",
+            ColorPalette.OCEAN   to "Oceano",
+            ColorPalette.SUNSET  to "Tramonto",
+            ColorPalette.GALAXY  to "Galassia",
+            ColorPalette.WINTER  to "Inverno"
         )
         fun refresh() {
             binding.paletteSelector.removeAllViews()
-            palettes.forEach { (palette, icon, label) ->
+            palettes.forEach { (palette, label) ->
                 binding.paletteSelector.addView(
-                    makeIconButton(icon, label, palette == selectedPalette) {
+                    makePaletteButton(palette, label, palette == selectedPalette) {
                         selectedPalette = palette
                         refresh()
                     }
@@ -119,23 +163,17 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupSliders() {
         binding.seekParticleCount.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
-                binding.tvParticleCount.text = ""
-            }
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { binding.tvParticleCount.text = "" }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })
         binding.seekOpacity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
-                binding.tvOpacity.text = "%"
-            }
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { binding.tvOpacity.text = "%" }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })
         binding.seekSize.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
-                binding.tvSize.text = "dp"
-            }
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { binding.tvSize.text = "dp" }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })

@@ -2909,8 +2909,10 @@ int drawable ic_call_answer_video 0x7f070089
 int drawable ic_call_answer_video_low 0x7f07008a
 int drawable ic_call_decline 0x7f07008b
 int drawable ic_call_decline_low 0x7f07008c
+int drawable ic_circle 0x7f0700ea
 int drawable ic_clear_black_24 0x7f07008d
 int drawable ic_clock_black_24dp 0x7f07008e
+int drawable ic_heart 0x7f0700eb
 int drawable ic_keyboard_black_24dp 0x7f07008f
 int drawable ic_logo 0x7f0700e6
 int drawable ic_logo_png 0x7f0700e9
@@ -2922,6 +2924,10 @@ int drawable ic_mtrl_chip_checked_black 0x7f070094
 int drawable ic_mtrl_chip_checked_circle 0x7f070095
 int drawable ic_mtrl_chip_close_circle 0x7f070096
 int drawable ic_search_black_24 0x7f070097
+int drawable ic_snowflake 0x7f0700ec
+int drawable ic_star 0x7f0700ed
+int drawable ic_triangle 0x7f0700ee
+int drawable ic_wave 0x7f0700ef
 int drawable m3_avd_hide_password 0x7f070098
 int drawable m3_avd_show_password 0x7f070099
 int drawable m3_bottom_sheet_drag_handle 0x7f07009a
@@ -3441,6 +3447,9 @@ int id transition_transform 0x7f0801b8
 int id triangle 0x7f0801b9
 int id tvInertia 0x7f0801ce
 int id tvIntensity 0x7f0801cf
+int id tvOpacity 0x7f0801d0
+int id tvParticleCount 0x7f0801d1
+int id tvSize 0x7f0801d2
 int id unchecked 0x7f0801bc
 int id uniform 0x7f0801bd
 int id unlabeled 0x7f0801be

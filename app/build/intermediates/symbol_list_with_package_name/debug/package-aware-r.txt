@@ -2910,8 +2910,10 @@ drawable ic_call_answer_video
 drawable ic_call_answer_video_low
 drawable ic_call_decline
 drawable ic_call_decline_low
+drawable ic_circle
 drawable ic_clear_black_24
 drawable ic_clock_black_24dp
+drawable ic_heart
 drawable ic_keyboard_black_24dp
 drawable ic_logo
 drawable ic_logo_png
@@ -2923,6 +2925,10 @@ drawable ic_mtrl_chip_checked_black
 drawable ic_mtrl_chip_checked_circle
 drawable ic_mtrl_chip_close_circle
 drawable ic_search_black_24
+drawable ic_snowflake
+drawable ic_star
+drawable ic_triangle
+drawable ic_wave
 drawable m3_avd_hide_password
 drawable m3_avd_show_password
 drawable m3_bottom_sheet_drag_handle
@@ -3442,6 +3448,9 @@ id transition_transform
 id triangle
 id tvInertia
 id tvIntensity
+id tvOpacity
+id tvParticleCount
+id tvSize
 id unchecked
 id uniform
 id unlabeled
