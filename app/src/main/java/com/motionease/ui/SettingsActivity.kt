@@ -35,7 +35,7 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
 
     private fun makeShapeButton(iconRes: Int, label: String, isSelected: Boolean, onClick: () -> Unit): LinearLayout {
         return LinearLayout(this).apply {
@@ -45,11 +45,11 @@ class SettingsActivity : AppCompatActivity() {
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(dp(8), dp(18), dp(8), dp(14))
+            setPadding(dp(4), dp(16), dp(4), dp(12))
             setOnClickListener { onClick() }
             addView(ImageView(context).apply {
                 setImageResource(iconRes)
-                layoutParams = LinearLayout.LayoutParams(dp(36), dp(36)).also {
+                layoutParams = LinearLayout.LayoutParams(dp(32), dp(32)).also {
                     it.bottomMargin = dp(8)
                     it.gravity = Gravity.CENTER_HORIZONTAL
                 }
@@ -57,7 +57,7 @@ class SettingsActivity : AppCompatActivity() {
             })
             addView(TextView(context).apply {
                 text = label
-                textSize = 12f
+                textSize = 11f
                 setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
                 gravity = Gravity.CENTER
             })
@@ -72,7 +72,7 @@ class SettingsActivity : AppCompatActivity() {
                 resources.getDrawable(R.drawable.bg_chip_selected, theme)
             else
                 resources.getDrawable(R.drawable.bg_chip_normal, theme)
-            setPadding(dp(8), dp(16), dp(8), dp(12))
+            setPadding(dp(4), dp(14), dp(4), dp(10))
             setOnClickListener { onClick() }
             addView(LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -84,13 +84,13 @@ class SettingsActivity : AppCompatActivity() {
                 palette.colors.take(4).forEach { color ->
                     addView(android.view.View(context).apply {
                         background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
-                        layoutParams = LinearLayout.LayoutParams(dp(12), dp(12)).also { it.marginEnd = dp(3) }
+                        layoutParams = LinearLayout.LayoutParams(dp(10), dp(10)).also { it.marginEnd = dp(3) }
                     })
                 }
             })
             addView(TextView(context).apply {
                 text = label
-                textSize = 12f
+                textSize = 11f
                 setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#70FFFFFF"))
                 gravity = Gravity.CENTER
             })
@@ -99,25 +99,25 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun buildGrid(container: LinearLayout, count: Int, builder: (Int) -> LinearLayout) {
         container.removeAllViews()
-        val screenWidth = resources.displayMetrics.widthPixels
-        val padding = dp(32) // container horizontal padding
-        val gap = dp(8)
-        val itemWidth = (screenWidth - padding - gap * 2) / 3
-
         for (row in 0..1) {
             val rowLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).also { it.bottomMargin = dp(8) }
+                ).also { it.bottomMargin = if (row == 0) dp(8) else 0 }
+                weightSum = 3f
             }
             for (col in 0..2) {
                 val index = row * 3 + col
                 if (index < count) {
                     val btn = builder(index).apply {
-                        layoutParams = LinearLayout.LayoutParams(itemWidth, LinearLayout.LayoutParams.WRAP_CONTENT).also {
-                            if (col < 2) it.marginEnd = dp(8)
+                        layoutParams = LinearLayout.LayoutParams(
+                            0,
+                            LinearLayout.LayoutParams.WRAP_CONTENT,
+                            1f
+                        ).also {
+                            if (col < 2) it.marginEnd = dp(6)
                         }
                     }
                     rowLayout.addView(btn)
