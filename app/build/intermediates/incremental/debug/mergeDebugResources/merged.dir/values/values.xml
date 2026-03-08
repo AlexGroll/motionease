@@ -2038,6 +2038,22 @@
     <string description="Button text to indicate that the widget will save the user&apos;s selection [CHAR_LIMIT=16]" name="mtrl_timepicker_confirm">OK</string>
     <string name="notification_text">Overlay antichinetosi in esecuzione</string>
     <string name="notification_title">MotionEase attivo</string>
+    <string name="onb_body_1">I tuoi occhi vedono lo schermo fermo. Il tuo orecchio interno percepisce il movimento. Il cervello interpreta questo conflitto come un avvelenamento e risponde con nausea e vertigini.</string>
+    <string name="onb_body_2">Particelle semitrasparenti si muovono in sincronia con il movimento reale del veicolo. I tuoi occhi ricevono segnali di movimento coerenti, eliminando il conflitto sensoriale.</string>
+    <string name="onb_body_3">1. Scegli il tuo mezzo di trasporto\n2. Attiva l'overlay con un tap\n3. Usa il telefono normalmente — le particelle faranno il resto</string>
+    <string name="onb_body_4">MotionEase ha bisogno di mostrare le particelle sopra le altre app. Questo è l'unico permesso richiesto. Nessun dato viene raccolto o trasmesso.</string>
+    <string name="onb_grant_permission">Concedi permesso</string>
+    <string name="onb_next">Avanti</string>
+    <string name="onb_skip">Salta</string>
+    <string name="onb_start">Inizia</string>
+    <string name="onb_sub_1">La scienza dietro la chinetosi</string>
+    <string name="onb_sub_2">Particelle che ingannano il cervello</string>
+    <string name="onb_sub_3">Tre passi e sei pronto</string>
+    <string name="onb_sub_4">Necessario per mostrare l'overlay</string>
+    <string name="onb_title_1">Perché soffri in auto?</string>
+    <string name="onb_title_2">Come ti aiuta MotionEase</string>
+    <string name="onb_title_3">Semplicissimo da usare</string>
+    <string name="onb_title_4">Un solo permesso</string>
     <string name="opacity_label">TRASPARENZA</string>
     <string name="overlay_active">Overlay attivo</string>
     <string name="overlay_subtitle">Particelle sopra tutte le app</string>
