@@ -32,5 +32,15 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="overlayService"/>
         </service>
+    
+        <service
+            android:name=".MotionEaseTileService"
+            android:exported="true"
+            android:label="MotionEase"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE"/>
+            </intent-filter>
+        </service>
     </application>
 </manifest>

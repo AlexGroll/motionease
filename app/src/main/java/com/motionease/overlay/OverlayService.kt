@@ -162,7 +162,7 @@ class OverlayService : Service() {
         NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("MotionEase attivo")
             .setContentText("Overlay antichinetosi in esecuzione")
-            .setSmallIcon(android.R.drawable.ic_menu_compass)
+            .setSmallIcon(R.drawable.ic_notification)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .build()
 }

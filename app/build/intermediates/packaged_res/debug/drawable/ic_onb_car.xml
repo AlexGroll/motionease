@@ -1,8 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="120dp" android:height="120dp"
-    android:viewportWidth="960" android:viewportHeight="960">
+    android:width="120dp" android:height="50dp"
+    android:viewportWidth="98.53" android:viewportHeight="40.56">
     <path
-        android:fillColor="#2AD4E8"
-        android:pathData="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z"/>
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M32.19,30.44 L69.67,30.44"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M93.73,30.44h1.31c1.37,0,2.48,-1.11,2.48,-2.48v-7.22c0,-1.47,-0.52,-2.9,-1.53,-3.97c-2.43,-2.6,-8.27,-6.66,-20.96,-6.4h-41.28"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M7.76,30.44h-0.81c-0.78,0,-1.52,-0.33,-2.04,-0.91l-2.6,-2.9c-0.84,-0.94,-1.31,-2.16,-1.31,-3.42v-9.84c0,-0.89,0.46,-1.72,1.21,-2.19c1.43,-0.9,3.04,-1.47,4.71,-1.67l2,-0.24c1.53,-0.18,3.01,-0.61,4.4,-1.26c3.79,-1.76,11.86,-5.3,15.81,-5.51l11.01,21.38"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M75.04,10.36 C75.04,10.36,53.74,-3.46,29.14,2.49"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M90.13,15.45 L92.16,19.15 L94.94,19.15"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M41.26,15.45 L46.07,15.45"/>
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M5.81,15.45 L1,15.45"/>
+    <!-- Ruota sinistra cerchio interno -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:pathData="M20.07,30.07 m-3.98,0 a3.98,3.98 0 1,0 7.96,0 a3.98,3.98 0 1,0 -7.96,0"/>
+    <!-- Ruota destra cerchio interno -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:pathData="M81.8,30.07 m-3.98,0 a3.98,3.98 0 1,0 7.96,0 a3.98,3.98 0 1,0 -7.96,0"/>
+    <!-- Ruota sinistra cerchio esterno -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:pathData="M20.07,30.07 m-9.49,0 a9.49,9.49 0 1,0 18.98,0 a9.49,9.49 0 1,0 -18.98,0"/>
+    <!-- Ruota destra cerchio esterno -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:pathData="M81.8,29.97 m-9.49,0 a9.49,9.49 0 1,0 18.98,0 a9.49,9.49 0 1,0 -18.98,0"/>
 </vector>
