@@ -12,12 +12,27 @@ import com.motionease.core.profile.VehicleType
 import com.motionease.overlay.OverlayService
 import dagger.hilt.android.AndroidEntryPoint
 
+data class VehiclePreset(
+    val intensity: Int,      // 0-100
+    val inertia: Int,        // 0-100
+    val label: String,
+    val description: String
+)
+
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
     private var selectedVehicle = VehicleType.CAR
     private var overlayActive = false
+
+    private val presets = mapOf(
+        VehicleType.CAR      to VehiclePreset(75, 30, "Auto",  "Reattivo per curve e frenate"),
+        VehicleType.TRAIN    to VehiclePreset(45, 75, "Treno", "Fluido per oscillazioni lente"),
+        VehicleType.BUS      to VehiclePreset(60, 45, "Bus",   "Bilanciato per stop frequenti"),
+        VehicleType.SHIP     to VehiclePreset(80, 90, "Nave",  "Molto fluido per onde lente"),
+        VehicleType.AIRPLANE to VehiclePreset(30, 65, "Aereo", "Leggero per turbolenze")
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         setupVehicleSelector()
         setupSliders()
         setupSwitch()
+        applyPreset(VehicleType.CAR)
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
@@ -33,14 +49,14 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupVehicleSelector() {
         val vehicles = listOf(
-            VehicleType.CAR to "Auto",
-            VehicleType.TRAIN to "Treno",
-            VehicleType.BUS to "Bus",
-            VehicleType.SHIP to "Nave",
+            VehicleType.CAR      to "Auto",
+            VehicleType.TRAIN    to "Treno",
+            VehicleType.BUS      to "Bus",
+            VehicleType.SHIP     to "Nave",
             VehicleType.AIRPLANE to "Aereo"
         )
         vehicles.forEach { (type, label) ->
-            val chip = android.widget.Button(this).apply {
+            val btn = android.widget.Button(this).apply {
                 text = label
                 setTextColor(android.graphics.Color.WHITE)
                 textSize = 13f
@@ -52,14 +68,32 @@ class MainActivity : AppCompatActivity() {
                 setOnClickListener {
                     selectedVehicle = type
                     updateChipSelection()
+                    applyPreset(type)
                     if (overlayActive) sendVehicleUpdate(type)
                 }
                 tag = type
             }
-            binding.vehicleSelector.addView(chip, android.view.ViewGroup.LayoutParams(
+            binding.vehicleSelector.addView(btn, android.view.ViewGroup.LayoutParams(
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
                 android.view.ViewGroup.LayoutParams.WRAP_CONTENT
             ))
+        }
+    }
+
+    private fun applyPreset(type: VehicleType) {
+        val preset = presets[type] ?: return
+        binding.seekIntensity.progress = preset.intensity
+        binding.seekInertia.progress = preset.inertia
+        binding.tvIntensity.text = "%"
+        binding.tvInertia.text = when {
+            preset.inertia < 33 -> "Immediato"
+            preset.inertia < 66 -> "Bilanciato"
+            else -> "Fluido"
+        }
+        if (overlayActive) {
+            sendIntensityUpdate(preset.intensity / 100f)
+            sendInertiaUpdate(preset.inertia / 100f)
+            sendVehicleUpdate(type)
         }
     }
 
@@ -83,7 +117,6 @@ class MainActivity : AppCompatActivity() {
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })
-
         binding.seekInertia.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, progress: Int, fromUser: Boolean) {
                 binding.tvInertia.text = when {
@@ -108,7 +141,7 @@ class MainActivity : AppCompatActivity() {
                 } else {
                     overlayActive = true
                     startService(Intent(this, OverlayService::class.java))
-                    sendVehicleUpdate(selectedVehicle)
+                    applyPreset(selectedVehicle)
                 }
             } else {
                 overlayActive = false
