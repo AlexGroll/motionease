@@ -1,82 +1,98 @@
 [
     {
-        "merged": "com.motionease.app-merged_res-31:/mipmap-mdpi_ic_launcher.png.flat",
-        "source": "com.motionease.app-main-33:/mipmap-mdpi/ic_launcher.png"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_snowflake.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_snowflake.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_circle.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_circle.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_circle.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_circle.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_logo.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_logo.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_logo.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_logo.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_triangle.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_triangle.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_star.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_star.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_star.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_star.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\layout\\activity_main.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_heart.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_heart.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_glass_card.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\bg_glass_card.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/layout_activity_main.xml.flat",
-        "source": "com.motionease.app-main-33:/layout/activity_main.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\mipmap-xhdpi\\ic_launcher.png"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_snowflake.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_snowflake.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_heart.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_heart.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_bg_glass_button.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/bg_glass_button.xml"
+        "merged": "com.motionease.app-merged_res-31:/drawable_ic_onb_brain.xml.flat",
+        "source": "com.motionease.app-main-33:/drawable/ic_onb_brain.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_logo_png.png.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_logo_png.png"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\mipmap-mdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\mipmap-mdpi\\ic_launcher.png"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/mipmap-hdpi_ic_launcher.png.flat",
-        "source": "com.motionease.app-main-33:/mipmap-hdpi/ic_launcher.png"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_chip_selected.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\bg_chip_selected.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/layout_activity_settings.xml.flat",
-        "source": "com.motionease.app-main-33:/layout/activity_settings.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_glass_circle.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\bg_glass_circle.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "com.motionease.app-main-33:/mipmap-xxhdpi/ic_launcher.png"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\mipmap-xxxhdpi\\ic_launcher.png"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_bg_glass_circle.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/bg_glass_circle.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\mipmap-xxhdpi\\ic_launcher.png"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_bg_glass_card.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/bg_glass_card.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\layout_activity_settings.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\layout\\activity_settings.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_bg_chip_normal.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/bg_chip_normal.xml"
+        "merged": "com.motionease.app-merged_res-31:/drawable_ic_onb_sparkle.xml.flat",
+        "source": "com.motionease.app-main-33:/drawable/ic_onb_sparkle.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "com.motionease.app-main-33:/mipmap-xxxhdpi/ic_launcher.png"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_logo_png.png.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_logo_png.png"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "com.motionease.app-main-33:/mipmap-xhdpi/ic_launcher.png"
+        "merged": "com.motionease.app-merged_res-31:/drawable_ic_onb_car.xml.flat",
+        "source": "com.motionease.app-main-33:/drawable/ic_onb_car.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_ic_wave.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/ic_wave.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_wave.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_wave.xml"
     },
     {
-        "merged": "com.motionease.app-merged_res-31:/drawable_bg_chip_selected.xml.flat",
-        "source": "com.motionease.app-main-33:/drawable/bg_chip_selected.xml"
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_chip_normal.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\bg_chip_normal.xml"
+    },
+    {
+        "merged": "com.motionease.app-merged_res-31:/drawable_ic_onb_unlock.xml.flat",
+        "source": "com.motionease.app-main-33:/drawable/ic_onb_unlock.xml"
+    },
+    {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_glass_button.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\bg_glass_button.xml"
+    },
+    {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_triangle.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_triangle.xml"
+    },
+    {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\mipmap-hdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\mipmap-hdpi\\ic_launcher.png"
     }
 ]

@@ -2924,6 +2924,10 @@ drawable ic_mtrl_checked_circle
 drawable ic_mtrl_chip_checked_black
 drawable ic_mtrl_chip_checked_circle
 drawable ic_mtrl_chip_close_circle
+drawable ic_onb_brain
+drawable ic_onb_car
+drawable ic_onb_sparkle
+drawable ic_onb_unlock
 drawable ic_search_black_24
 drawable ic_snowflake
 drawable ic_star

@@ -1,41 +1,60 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="120dp" android:height="120dp" android:viewportWidth="100" android:viewportHeight="100">
+    <!-- Lobo sinistro -->
     <path
         android:strokeColor="#2AD4E8"
         android:strokeWidth="2.2"
         android:fillColor="@android:color/transparent"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
-        android:pathData="M50,20 C50,20 42,16 35,20 C28,24 25,31 26,38 C22,39 18,43 19,49 C20,54 24,57 28,57 C28,62 30,67 35,70 C38,72 42,72 44,71 L44,78 C44,80 46,82 48,82 L52,82 C54,82 56,80 56,78 L56,71 C58,72 62,72 65,70 C70,67 72,62 72,57 C76,57 80,54 81,49 C82,43 78,39 74,38 C75,31 72,24 65,20 C58,16 50,20 50,20 Z"/>
+        android:pathData="M50,25 C50,25 44,22 38,24 C30,27 26,35 28,43 C24,45 20,50 22,56 C24,62 30,64 35,63 C36,68 39,73 45,75 C47,76 49,76 50,75"/>
+    <!-- Lobo destro -->
     <path
         android:strokeColor="#2AD4E8"
         android:strokeWidth="2.2"
         android:fillColor="@android:color/transparent"
         android:strokeLineCap="round"
-        android:pathData="M50,20 L50,78"/>
+        android:strokeLineJoin="round"
+        android:pathData="M50,25 C50,25 56,22 62,24 C70,27 74,35 72,43 C76,45 80,50 78,56 C76,62 70,64 65,63 C64,68 61,73 55,75 C53,76 51,76 50,75"/>
+    <!-- Linea centrale -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.0"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M50,25 L50,75"/>
+    <!-- Circonvoluzioni sx -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="1.6"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M34,38 C37,35 42,36 43,40"/>
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="1.6"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M28,52 C31,48 37,49 38,54"/>
+    <!-- Circonvoluzioni dx -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="1.6"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M66,38 C63,35 58,36 57,40"/>
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="1.6"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M72,52 C69,48 63,49 62,54"/>
+    <!-- Gambo -->
     <path
         android:strokeColor="#2AD4E8"
         android:strokeWidth="2.2"
         android:fillColor="@android:color/transparent"
         android:strokeLineCap="round"
-        android:pathData="M35,35 C38,33 42,34 44,37"/>
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M65,35 C62,33 58,34 56,37"/>
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M30,48 C33,45 38,46 40,50"/>
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M70,48 C67,45 62,46 60,50"/>
+        android:pathData="M44,75 L44,80 C44,81 46,82 50,82 C54,82 56,81 56,80 L56,75"/>
 </vector>

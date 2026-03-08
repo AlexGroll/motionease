@@ -13,6 +13,10 @@ drawable ic_circle
 drawable ic_heart
 drawable ic_logo
 drawable ic_logo_png
+drawable ic_onb_brain
+drawable ic_onb_car
+drawable ic_onb_sparkle
+drawable ic_onb_unlock
 drawable ic_snowflake
 drawable ic_star
 drawable ic_triangle
