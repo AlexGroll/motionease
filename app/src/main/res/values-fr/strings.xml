@@ -52,4 +52,6 @@
     <string name="preset_bus">Équilibré pour arrêts fréquents</string>
     <string name="preset_ship">Très fluide pour vagues lentes</string>
     <string name="preset_airplane">Léger pour turbulences</string>
+    <string name="language_label">Langue</string>
+    <string name="language_auto">Automatique (système)</string>
 </resources>

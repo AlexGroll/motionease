@@ -52,4 +52,6 @@
     <string name="preset_bus">适合频繁停车</string>
     <string name="preset_ship">适合缓慢波浪</string>
     <string name="preset_airplane">适合湍流</string>
+    <string name="language_label">语言</string>
+    <string name="language_auto">自动（系统）</string>
 </resources>

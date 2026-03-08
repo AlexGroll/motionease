@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
+import android.os.LocaleList
 import android.view.Gravity
 import android.widget.*
 import androidx.appcompat.app.AppCompatActivity
@@ -13,7 +14,10 @@ import com.motionease.databinding.ActivitySettingsBinding
 import com.motionease.overlay.OverlayService
 import com.motionease.overlay.particle.ColorPalette
 import com.motionease.overlay.particle.ParticleShape
+import android.content.Context
+import com.motionease.util.LocaleHelper
 import dagger.hilt.android.AndroidEntryPoint
+import java.util.Locale
 
 @AndroidEntryPoint
 class SettingsActivity : AppCompatActivity() {
@@ -23,6 +27,24 @@ class SettingsActivity : AppCompatActivity() {
     private var selectedShape = ParticleShape.CIRCLE
     private var selectedPalette = ColorPalette.PASTEL
 
+    data class LangOption(val code: String, val label: String, val flag: String)
+
+    private val languages = listOf(
+        LangOption("auto", "Automatica", "🌐"),
+        LangOption("it",   "Italiano",   "🇮🇹"),
+        LangOption("en",   "English",    "🇬🇧"),
+        LangOption("es",   "Español",    "🇪🇸"),
+        LangOption("fr",   "Français",   "🇫🇷"),
+        LangOption("de",   "Deutsch",    "🇩🇪"),
+        LangOption("pt",   "Português",  "🇧🇷"),
+        LangOption("ja",   "日本語",      "🇯🇵"),
+        LangOption("zh",   "中文",        "🇨🇳")
+    )
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.applyLocale(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
@@ -31,10 +53,11 @@ class SettingsActivity : AppCompatActivity() {
         loadPreferences()
         setupShapeSelector()
         setupPaletteSelector()
+        setupLanguageSelector()
         setupSliders()
         binding.btnSave.setOnClickListener {
             savePreferences()
-            Toast.makeText(this, "Preferenze salvate", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.saved), Toast.LENGTH_SHORT).show()
             finish()
         }
     }
@@ -74,6 +97,67 @@ class SettingsActivity : AppCompatActivity() {
             putExtra(OverlayService.EXTRA_SIZE, size)
             putExtra(OverlayService.EXTRA_COUNT, count)
         })
+    }
+
+    private fun applyLanguage(code: String) {
+        val locale = if (code == "auto") {
+            prefs.edit().remove("language").apply()
+            LocaleList.getDefault()[0]
+        } else {
+            prefs.edit().putString("language", code).apply()
+            Locale(code)
+        }
+        val config = resources.configuration
+        config.setLocale(locale)
+        resources.updateConfiguration(config, resources.displayMetrics)
+        // Riavvia activity per applicare
+        recreate()
+    }
+
+    private fun setupLanguageSelector() {
+        val savedLang = prefs.getString("language", "auto") ?: "auto"
+        fun refresh() {
+            binding.languageSelector.removeAllViews()
+            languages.forEach { lang ->
+                val isSelected = lang.code == savedLang
+                val btn = LinearLayout(this).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    background = if (isSelected)
+                        resources.getDrawable(R.drawable.bg_chip_selected, theme)
+                    else
+                        resources.getDrawable(R.drawable.bg_chip_normal, theme)
+                    setPadding(dp(12), dp(12), dp(12), dp(12))
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).also { it.bottomMargin = dp(6) }
+                    setOnClickListener {
+                        if (lang.code != savedLang) applyLanguage(lang.code)
+                    }
+                    addView(TextView(context).apply {
+                        text = lang.flag
+                        textSize = 20f
+                        layoutParams = LinearLayout.LayoutParams(dp(36), LinearLayout.LayoutParams.WRAP_CONTENT)
+                    })
+                    addView(TextView(context).apply {
+                        text = lang.label
+                        textSize = 14f
+                        setTextColor(if (isSelected) Color.parseColor("#2AD4E8") else Color.parseColor("#CCFFFFFF"))
+                        layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                    })
+                    if (isSelected) {
+                        addView(TextView(context).apply {
+                            text = "✓"
+                            textSize = 16f
+                            setTextColor(Color.parseColor("#2AD4E8"))
+                        })
+                    }
+                }
+                binding.languageSelector.addView(btn)
+            }
+        }
+        refresh()
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -127,10 +211,6 @@ class SettingsActivity : AppCompatActivity() {
                         background = GradientDrawable().apply {
                             shape = GradientDrawable.OVAL
                             setColor(color)
-                            // Bordo per palette chiare/scure
-                            if (color == 0xFFFFFFFF.toInt() || color == 0xFFE0E0E0.toInt() || color == 0xFFF5F5F5.toInt()) {
-                                setStroke(1, Color.parseColor("#40FFFFFF"))
-                            }
                         }
                         layoutParams = LinearLayout.LayoutParams(dp(10), dp(10)).also { it.marginEnd = dp(3) }
                     })
@@ -177,20 +257,18 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupShapeSelector() {
         val shapes = listOf(
-            Triple(ParticleShape.CIRCLE,    R.drawable.ic_circle,    "Pallini"),
-            Triple(ParticleShape.STAR,      R.drawable.ic_star,      "Stelle"),
-            Triple(ParticleShape.HEART,     R.drawable.ic_heart,     "Cuori"),
-            Triple(ParticleShape.WAVE,      R.drawable.ic_wave,      "Onde"),
-            Triple(ParticleShape.SNOWFLAKE, R.drawable.ic_snowflake, "Fiocchi"),
-            Triple(ParticleShape.TRIANGLE,  R.drawable.ic_triangle,  "Triangoli")
+            Triple(ParticleShape.CIRCLE,    R.drawable.ic_circle,    getString(R.string.shape_circle)),
+            Triple(ParticleShape.STAR,      R.drawable.ic_star,      getString(R.string.shape_star)),
+            Triple(ParticleShape.HEART,     R.drawable.ic_heart,     getString(R.string.shape_heart)),
+            Triple(ParticleShape.WAVE,      R.drawable.ic_wave,      getString(R.string.shape_wave)),
+            Triple(ParticleShape.SNOWFLAKE, R.drawable.ic_snowflake, getString(R.string.shape_snowflake)),
+            Triple(ParticleShape.TRIANGLE,  R.drawable.ic_triangle,  getString(R.string.shape_triangle))
         )
         fun refresh() {
             buildGrid(binding.shapeSelector, shapes.size) { i ->
                 val (shape, icon, label) = shapes[i]
                 makeShapeButton(icon, label, shape == selectedShape) {
-                    selectedShape = shape
-                    refresh()
-                    sendLiveUpdate()
+                    selectedShape = shape; refresh(); sendLiveUpdate()
                 }
             }
         }
@@ -199,23 +277,21 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupPaletteSelector() {
         val palettes = listOf(
-            ColorPalette.PASTEL   to "Pastello",
-            ColorPalette.NEON     to "Neon",
-            ColorPalette.OCEAN    to "Oceano",
-            ColorPalette.SUNSET   to "Tramonto",
-            ColorPalette.GALAXY   to "Galassia",
-            ColorPalette.WINTER   to "Inverno",
-            ColorPalette.DARK     to "Notte",
-            ColorPalette.LIGHT    to "Giorno",
-            ColorPalette.CONTRAST to "Contrasto"
+            ColorPalette.PASTEL   to getString(R.string.palette_pastel),
+            ColorPalette.NEON     to getString(R.string.palette_neon),
+            ColorPalette.OCEAN    to getString(R.string.palette_ocean),
+            ColorPalette.SUNSET   to getString(R.string.palette_sunset),
+            ColorPalette.GALAXY   to getString(R.string.palette_galaxy),
+            ColorPalette.WINTER   to getString(R.string.palette_winter),
+            ColorPalette.DARK     to getString(R.string.palette_dark),
+            ColorPalette.LIGHT    to getString(R.string.palette_light),
+            ColorPalette.CONTRAST to getString(R.string.palette_contrast)
         )
         fun refresh() {
             buildGrid(binding.paletteSelector, palettes.size) { i ->
                 val (palette, label) = palettes[i]
                 makePaletteButton(palette, label, palette == selectedPalette) {
-                    selectedPalette = palette
-                    refresh()
-                    sendLiveUpdate()
+                    selectedPalette = palette; refresh(); sendLiveUpdate()
                 }
             }
         }

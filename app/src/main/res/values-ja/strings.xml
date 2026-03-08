@@ -52,4 +52,6 @@
     <string name="preset_bus">頻繁な停車に対応</string>
     <string name="preset_ship">ゆっくりした波に対応</string>
     <string name="preset_airplane">乱気流に対応</string>
+    <string name="language_label">言語</string>
+    <string name="language_auto">自動（システム）</string>
 </resources>

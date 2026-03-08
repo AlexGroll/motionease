@@ -24,7 +24,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Particelle"
+            android:text="@string/settings_title"
             android:textSize="32sp"
             android:textColor="#FFFFFF"
             android:letterSpacing="0.02"
@@ -34,12 +34,13 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Personalizza l'overlay"
+            android:text="@string/settings_subtitle"
             android:textSize="14sp"
             android:textColor="#60FFFFFF"
             android:letterSpacing="0.05"
             android:layout_marginBottom="40dp"/>
 
+        <!-- FORMA -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,24 +49,22 @@
             android:paddingHorizontal="16dp"
             android:paddingVertical="18dp"
             android:layout_marginBottom="16dp">
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="FORMA"
+                android:text="@string/shape_label"
                 android:textSize="11sp"
                 android:textColor="#60FFFFFF"
                 android:letterSpacing="0.15"
                 android:layout_marginBottom="14dp"/>
-
             <LinearLayout
                 android:id="@+id/shapeSelector"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"/>
-
         </LinearLayout>
 
+        <!-- PALETTE -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -74,24 +73,22 @@
             android:paddingHorizontal="16dp"
             android:paddingVertical="18dp"
             android:layout_marginBottom="16dp">
-
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="PALETTE"
+                android:text="@string/palette_label"
                 android:textSize="11sp"
                 android:textColor="#60FFFFFF"
                 android:letterSpacing="0.15"
                 android:layout_marginBottom="14dp"/>
-
             <LinearLayout
                 android:id="@+id/paletteSelector"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"/>
-
         </LinearLayout>
 
+        <!-- SLIDERS -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -99,12 +96,12 @@
             android:orientation="vertical"
             android:paddingHorizontal="20dp"
             android:paddingVertical="18dp"
-            android:layout_marginBottom="24dp">
+            android:layout_marginBottom="16dp">
 
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="QUANTITA"
+                    android:layout_weight="1" android:text="@string/quantity_label"
                     android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
                 <TextView android:id="@+id/tvParticleCount" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:text="12"
@@ -117,7 +114,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="TRASPARENZA"
+                    android:layout_weight="1" android:text="@string/opacity_label"
                     android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
                 <TextView android:id="@+id/tvOpacity" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:text="80%"
@@ -130,7 +127,7 @@
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
-                    android:layout_weight="1" android:text="DIMENSIONE"
+                    android:layout_weight="1" android:text="@string/size_label"
                     android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
                 <TextView android:id="@+id/tvSize" android:layout_width="wrap_content"
                     android:layout_height="wrap_content" android:text="10dp"
@@ -139,14 +136,37 @@
             <SeekBar android:id="@+id/seekSize" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:max="20" android:progress="6"
                 android:theme="@style/SliderTheme"/>
+        </LinearLayout>
 
+        <!-- LINGUA -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="18dp"
+            android:layout_marginBottom="24dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/language_label"
+                android:textSize="11sp"
+                android:textColor="#60FFFFFF"
+                android:letterSpacing="0.15"
+                android:layout_marginBottom="14dp"/>
+            <LinearLayout
+                android:id="@+id/languageSelector"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="Salva"
+            android:text="@string/btn_save"
             android:textSize="14sp"
             android:letterSpacing="0.08"
             android:textColor="#050508"

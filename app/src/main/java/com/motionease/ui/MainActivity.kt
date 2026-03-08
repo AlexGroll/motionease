@@ -12,6 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.motionease.databinding.ActivityMainBinding
 import com.motionease.core.profile.VehicleType
 import com.motionease.overlay.OverlayService
+import android.content.Context
+import com.motionease.util.LocaleHelper
 import dagger.hilt.android.AndroidEntryPoint
 
 data class VehiclePreset(
@@ -36,6 +38,10 @@ class MainActivity : AppCompatActivity() {
         VehicleType.SHIP     to VehiclePreset(80, 90, "Nave",  "Molto fluido per onde lente"),
         VehicleType.AIRPLANE to VehiclePreset(30, 65, "Aereo", "Leggero per turbolenze")
     )
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.applyLocale(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
