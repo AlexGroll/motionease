@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#050508"
@@ -39,7 +40,6 @@
             android:letterSpacing="0.05"
             android:layout_marginBottom="40dp"/>
 
-        <!-- Forma -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -62,11 +62,10 @@
                 android:id="@+id/shapeSelector"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="6"/>
+                android:orientation="vertical"/>
+
         </LinearLayout>
 
-        <!-- Palette -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -89,11 +88,10 @@
                 android:id="@+id/paletteSelector"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:weightSum="6"/>
+                android:orientation="vertical"/>
+
         </LinearLayout>
 
-        <!-- Sliders -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -103,11 +101,8 @@
             android:paddingVertical="18dp"
             android:layout_marginBottom="24dp">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:text="PARTICELLE"
                     android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
@@ -119,11 +114,8 @@
                 android:layout_height="wrap_content" android:max="18" android:progress="6"
                 android:theme="@style/SliderTheme" android:layout_marginBottom="20dp"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:text="TRASPARENZA"
                     android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
@@ -135,11 +127,8 @@
                 android:layout_height="wrap_content" android:max="95" android:progress="75"
                 android:theme="@style/SliderTheme" android:layout_marginBottom="20dp"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layout_marginBottom="8dp">
                 <TextView android:layout_width="0dp" android:layout_height="wrap_content"
                     android:layout_weight="1" android:text="DIMENSIONE"
                     android:textSize="11sp" android:textColor="#60FFFFFF" android:letterSpacing="0.15"/>
@@ -150,6 +139,7 @@
             <SeekBar android:id="@+id/seekSize" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:max="20" android:progress="6"
                 android:theme="@style/SliderTheme"/>
+
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
@@ -160,8 +150,7 @@
             android:textSize="14sp"
             android:letterSpacing="0.08"
             android:textColor="#050508"
-            app:backgroundTint="#2AD4E8"
-            xmlns:app="http://schemas.android.com/apk/res-auto"/>
+            app:backgroundTint="#2AD4E8"/>
 
     </LinearLayout>
 </ScrollView>
