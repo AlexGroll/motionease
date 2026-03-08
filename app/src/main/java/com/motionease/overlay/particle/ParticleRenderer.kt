@@ -34,24 +34,22 @@ object ParticleRenderer {
         canvas.drawPath(path, paint)
     }
 
-        private fun drawHeart(canvas: Canvas, paint: Paint, cx: Float, cy: Float, size: Float) {
+            private fun drawHeart(canvas: Canvas, paint: Paint, cx: Float, cy: Float, size: Float) {
         val path = Path()
-        val s = size
-        path.moveTo(cx, cy + s * 0.6f)
+        val s = size * 0.6f
+        // Classic heart using two circles + triangle approach
+        path.moveTo(cx, cy + s * 1.3f)
+        // Left lobe
         path.cubicTo(
-            cx - s * 0.1f, cy + s * 0.3f,
-            cx - s * 1.4f, cy - s * 0.1f,
-            cx - s * 0.7f, cy - s * 0.7f
+            cx - s * 2.0f, cy + s * 0.5f,
+            cx - s * 2.0f, cy - s * 0.8f,
+            cx, cy - s * 0.2f
         )
+        // Right lobe  
         path.cubicTo(
-            cx - s * 0.3f, cy - s * 1.1f,
-            cx + s * 0.3f, cy - s * 1.1f,
-            cx + s * 0.7f, cy - s * 0.7f
-        )
-        path.cubicTo(
-            cx + s * 1.4f, cy - s * 0.1f,
-            cx + s * 0.1f, cy + s * 0.3f,
-            cx, cy + s * 0.6f
+            cx + s * 2.0f, cy - s * 0.8f,
+            cx + s * 2.0f, cy + s * 0.5f,
+            cx, cy + s * 1.3f
         )
         path.close()
         canvas.drawPath(path, paint)
@@ -115,4 +113,5 @@ object ParticleRenderer {
         canvas.drawPath(path, paint)
     }
 }
+
 
