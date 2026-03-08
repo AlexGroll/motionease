@@ -27,13 +27,11 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
-
         prefs = getSharedPreferences("motionease_settings", MODE_PRIVATE)
         loadPreferences()
         setupShapeSelector()
         setupPaletteSelector()
         setupSliders()
-
         binding.btnSave.setOnClickListener {
             savePreferences()
             Toast.makeText(this, "Preferenze salvate", Toast.LENGTH_SHORT).show()
@@ -44,15 +42,11 @@ class SettingsActivity : AppCompatActivity() {
     private fun loadPreferences() {
         val shapeName = prefs.getString("shape", ParticleShape.CIRCLE.name)
         val paletteName = prefs.getString("palette", ColorPalette.PASTEL.name)
-        selectedShape = ParticleShape.valueOf(shapeName ?: ParticleShape.CIRCLE.name)
-        selectedPalette = ColorPalette.valueOf(paletteName ?: ColorPalette.PASTEL.name)
+        selectedShape = try { ParticleShape.valueOf(shapeName!!) } catch (e: Exception) { ParticleShape.CIRCLE }
+        selectedPalette = try { ColorPalette.valueOf(paletteName!!) } catch (e: Exception) { ColorPalette.PASTEL }
         binding.seekParticleCount.progress = prefs.getInt("count", 6)
         binding.seekOpacity.progress = prefs.getInt("opacity", 75)
         binding.seekSize.progress = prefs.getInt("size", 6)
-        updateLabels()
-    }
-
-    private fun updateLabels() {
         binding.tvParticleCount.text = "${binding.seekParticleCount.progress + 6}"
         binding.tvOpacity.text = "${binding.seekOpacity.progress + 5}%"
         binding.tvSize.text = "${binding.seekSize.progress + 4}dp"
@@ -130,7 +124,14 @@ class SettingsActivity : AppCompatActivity() {
                 ).also { it.bottomMargin = dp(8) }
                 palette.colors.take(4).forEach { color ->
                     addView(android.view.View(context).apply {
-                        background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(color) }
+                        background = GradientDrawable().apply {
+                            shape = GradientDrawable.OVAL
+                            setColor(color)
+                            // Bordo per palette chiare/scure
+                            if (color == 0xFFFFFFFF.toInt() || color == 0xFFE0E0E0.toInt() || color == 0xFFF5F5F5.toInt()) {
+                                setStroke(1, Color.parseColor("#40FFFFFF"))
+                            }
+                        }
                         layoutParams = LinearLayout.LayoutParams(dp(10), dp(10)).also { it.marginEnd = dp(3) }
                     })
                 }
@@ -165,7 +166,6 @@ class SettingsActivity : AppCompatActivity() {
                         }
                     })
                 } else {
-                    // Placeholder per mantenere allineamento
                     rowLayout.addView(android.view.View(this).apply {
                         layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
                     })
@@ -199,9 +199,15 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupPaletteSelector() {
         val palettes = listOf(
-            ColorPalette.PASTEL to "Pastello", ColorPalette.NEON to "Neon",
-            ColorPalette.OCEAN to "Oceano", ColorPalette.SUNSET to "Tramonto",
-            ColorPalette.GALAXY to "Galassia", ColorPalette.WINTER to "Inverno"
+            ColorPalette.PASTEL   to "Pastello",
+            ColorPalette.NEON     to "Neon",
+            ColorPalette.OCEAN    to "Oceano",
+            ColorPalette.SUNSET   to "Tramonto",
+            ColorPalette.GALAXY   to "Galassia",
+            ColorPalette.WINTER   to "Inverno",
+            ColorPalette.DARK     to "Notte",
+            ColorPalette.LIGHT    to "Giorno",
+            ColorPalette.CONTRAST to "Contrasto"
         )
         fun refresh() {
             buildGrid(binding.paletteSelector, palettes.size) { i ->
