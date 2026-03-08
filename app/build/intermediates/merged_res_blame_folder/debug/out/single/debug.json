@@ -16,8 +16,16 @@
         "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_star.xml"
     },
     {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_onb_sparkle.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_onb_sparkle.xml"
+    },
+    {
         "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\layout_activity_main.xml.flat",
         "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_onb_car.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_onb_car.xml"
     },
     {
         "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_glass_card.xml.flat",
@@ -26,6 +34,10 @@
     {
         "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\mipmap-xhdpi_ic_launcher.png.flat",
         "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\mipmap-xhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_onb_unlock.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_onb_unlock.xml"
     },
     {
         "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_heart.xml.flat",
@@ -42,6 +54,10 @@
     {
         "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_chip_selected.xml.flat",
         "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\bg_chip_selected.xml"
+    },
+    {
+        "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_ic_onb_brain.xml.flat",
+        "source": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-main-33:\\drawable\\ic_onb_brain.xml"
     },
     {
         "merged": "C:\\Users\\a_pc_\\.gradle\\daemon\\8.5\\com.motionease.app-merged_res-31:\\drawable_bg_glass_circle.xml.flat",

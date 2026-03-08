@@ -1,72 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="120dp" android:height="120dp" android:viewportWidth="100" android:viewportHeight="100">
-    <!-- Carrozzeria -->
+    android:width="120dp" android:height="120dp"
+    android:viewportWidth="960" android:viewportHeight="960">
     <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M10,58 L10,50 C10,50 20,50 25,50 L38,34 L62,34 L75,50 C75,50 90,50 90,50 L90,58 L10,58 Z"/>
-    <!-- Tettuccio con curva -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:strokeLineJoin="round"
-        android:pathData="M30,50 L40,36 L60,36 L70,50"/>
-    <!-- Divisore finestrini -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="1.8"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M50,37 L50,50"/>
-    <!-- Ruota sinistra -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:pathData="M27,58 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
-    <!-- Cerchio interno ruota sx -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="1.6"
-        android:fillColor="@android:color/transparent"
-        android:pathData="M27,58 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
-    <!-- Ruota destra -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:pathData="M73,58 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
-    <!-- Cerchio interno ruota dx -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="1.6"
-        android:fillColor="@android:color/transparent"
-        android:pathData="M73,58 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
-    <!-- Scocca sotto tra le ruote -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="2.2"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M37,58 L63,58"/>
-    <!-- Faro anteriore -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="1.8"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M84,52 L90,52"/>
-    <!-- Faro posteriore -->
-    <path
-        android:strokeColor="#2AD4E8"
-        android:strokeWidth="1.8"
-        android:fillColor="@android:color/transparent"
-        android:strokeLineCap="round"
-        android:pathData="M10,52 L16,52"/>
+        android:fillColor="#2AD4E8"
+        android:pathData="M240-200v40q0 17-11.5 28.5T200-120h-40q-17 0-28.5-11.5T120-160v-320l84-240q6-18 21.5-29t34.5-11h440q19 0 34.5 11t21.5 29l84 240v320q0 17-11.5 28.5T800-120h-40q-17 0-28.5-11.5T720-160v-40H240Zm-8-360h496l-42-120H274l-42 120Zm-32 80v200-200Zm100 160q25 0 42.5-17.5T360-380q0-25-17.5-42.5T300-440q-25 0-42.5 17.5T240-380q0 25 17.5 42.5T300-320Zm360 0q25 0 42.5-17.5T720-380q0-25-17.5-42.5T660-440q-25 0-42.5 17.5T600-380q0 25 17.5 42.5T660-320Zm-460 40h560v-200H200v200Z"/>
 </vector>
