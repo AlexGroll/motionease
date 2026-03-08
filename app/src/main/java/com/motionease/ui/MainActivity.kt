@@ -1,5 +1,8 @@
 package com.motionease.ui
 
+import com.google.android.gms.ads.MobileAds
+import com.motionease.ads.AppOpenAdManager
+
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.SharedPreferences
@@ -25,6 +28,7 @@ data class VehiclePreset(
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+    private val appOpenAdManager = AppOpenAdManager()
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var prefs: SharedPreferences
@@ -45,6 +49,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MobileAds.initialize(this)
+        appOpenAdManager.loadAd(this)
+        appOpenAdManager.showAdIfAvailable(this) {}
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         prefs = getSharedPreferences("motionease_settings", MODE_PRIVATE)
