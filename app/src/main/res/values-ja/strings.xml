@@ -70,4 +70,5 @@
     <string name="onb_title_4">必要な権限は一つだけ</string>
     <string name="onb_sub_4">オーバーレイ表示に必要</string>
     <string name="onb_body_4">MotionEaseは他のアプリの上にパーティクルを表示する必要があります。これが唯一必要な権限です。データは収集されません。</string>
+    <string name="onb_back">戻る</string>
 </resources>

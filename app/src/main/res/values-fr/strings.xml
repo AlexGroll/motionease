@@ -70,4 +70,5 @@
     <string name="onb_title_4">Une seule permission</string>
     <string name="onb_sub_4">Necessaire pour afficher l\'overlay</string>
     <string name="onb_body_4">MotionEase doit afficher des particules sur d\'autres applications. C\'est la seule permission requise. Aucune donnee n\'est collectee.</string>
+    <string name="onb_back">Retour</string>
 </resources>

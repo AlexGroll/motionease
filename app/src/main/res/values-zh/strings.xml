@@ -70,4 +70,5 @@
     <string name="onb_title_4">只需一个权限</string>
     <string name="onb_sub_4">显示覆盖层所需</string>
     <string name="onb_body_4">MotionEase需要在其他应用上显示粒子。这是唯一需要的权限，不收集任何数据。</string>
+    <string name="onb_back">返回</string>
 </resources>
