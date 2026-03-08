@@ -304,7 +304,7 @@ class OnboardingActivity : AppCompatActivity() {
                 text = page.body
                 textSize = 15f
                 setTextColor(Color.parseColor("#CCffffff"))
-                lineSpacingMultiplier = 1.5f
+                setLineSpacing(0f, 1.5f)
                 gravity = android.view.Gravity.START
             })
             inner.addView(card)
