@@ -11,6 +11,12 @@
         android:name=".MotionEaseApp"
         android:label="MotionEase"
         android:theme="@style/Theme.MotionEase">
+        <activity android:name=".ui.OnboardingActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity android:name=".ui.MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

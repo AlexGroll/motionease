@@ -54,4 +54,20 @@
     <string name="preset_airplane">Ligero para turbulencias</string>
     <string name="language_label">Idioma</string>
     <string name="language_auto">Automático (sistema)</string>
+    <string name="onb_start">Empezar</string>
+    <string name="onb_title_3">Muy facil de usar</string>
+    <string name="onb_body_4">MotionEase necesita mostrar particulas sobre otras apps. Este es el unico permiso requerido. No se recopilan datos.</string>
+    <string name="onb_skip">Saltar</string>
+    <string name="onb_next">Siguiente</string>
+    <string name="onb_sub_1">La ciencia detras del mareo</string>
+    <string name="onb_sub_3">Tres pasos y listo</string>
+    <string name="onb_sub_2">Particulas que enganan al cerebro</string>
+    <string name="onb_title_4">Solo un permiso</string>
+    <string name="onb_body_1">Tus ojos ven una pantalla quieta. Tu oido interno siente el movimiento. Tu cerebro interpreta este conflicto como envenenamiento y responde con nauseas y mareos.</string>
+    <string name="onb_title_1">Por que te mareas en el coche?</string>
+    <string name="onb_sub_4">Necesario para mostrar el overlay</string>
+    <string name="onb_body_3">1. Elige tu medio de transporte\n2. Activa el overlay con un tap\n3. Usa el telefono normalmente</string>
+    <string name="onb_body_2">Particulas semitransparentes se mueven en sincronía con el movimiento real del vehiculo, eliminando el conflicto sensorial.</string>
+    <string name="onb_title_2">Como te ayuda MotionEase</string>
+    <string name="onb_grant_permission">Conceder permiso</string>
 </resources>
