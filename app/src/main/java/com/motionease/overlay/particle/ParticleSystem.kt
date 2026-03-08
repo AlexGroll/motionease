@@ -1,5 +1,4 @@
 package com.motionease.overlay.particle
-
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -8,9 +7,10 @@ import javax.inject.Singleton
 
 @Singleton
 class ParticleSystem @Inject constructor() {
-
     private val particles = mutableListOf<Particle>()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var screenW = 0
+    private var screenH = 0
 
     var particleCount = 12
     var shape = ParticleShape.CIRCLE
@@ -19,9 +19,25 @@ class ParticleSystem @Inject constructor() {
     var size = 12f
 
     fun initialize(width: Int, height: Int) {
+        screenW = width
+        screenH = height
+        rebuildParticles()
+    }
+
+    fun updateCount(count: Int) {
+        particleCount = count
+        if (screenW > 0 && screenH > 0) rebuildParticles()
+    }
+
+    fun updateSize(newSize: Float) {
+        size = newSize
+        if (screenW > 0 && screenH > 0) rebuildParticles()
+    }
+
+    private fun rebuildParticles() {
         particles.clear()
         repeat(particleCount) {
-            particles.add(Particle.random(width, height, size))
+            particles.add(Particle.random(screenW, screenH, size))
         }
     }
 

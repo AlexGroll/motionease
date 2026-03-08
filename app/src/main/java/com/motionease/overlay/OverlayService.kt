@@ -90,6 +90,7 @@ class OverlayService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_STOP -> stopSelf()
+
             ACTION_UPDATE_PROFILE -> {
                 val type = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     intent.getSerializableExtra(EXTRA_VEHICLE_TYPE, VehicleType::class.java)
@@ -99,8 +100,15 @@ class OverlayService : Service() {
                 }
                 type?.let { currentProfile = VehicleProfile.defaults[it]!! }
             }
-            ACTION_UPDATE_INTENSITY -> intensity = intent.getFloatExtra(EXTRA_INTENSITY, 1f)
-            ACTION_UPDATE_INERTIA -> inertia = intent.getFloatExtra(EXTRA_INERTIA, 0.5f)
+
+            ACTION_UPDATE_INTENSITY -> {
+                intensity = intent.getFloatExtra(EXTRA_INTENSITY, 1f)
+            }
+
+            ACTION_UPDATE_INERTIA -> {
+                inertia = intent.getFloatExtra(EXTRA_INERTIA, 0.5f)
+            }
+
             ACTION_UPDATE_PARTICLES -> {
                 val shape = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                     intent.getSerializableExtra(EXTRA_SHAPE, ParticleShape::class.java)
@@ -117,9 +125,8 @@ class OverlayService : Service() {
                 shape?.let { particleSystem.shape = it }
                 palette?.let { particleSystem.palette = it }
                 particleSystem.opacity = intent.getFloatExtra(EXTRA_OPACITY, 0.8f)
-                particleSystem.size = intent.getFloatExtra(EXTRA_SIZE, 12f)
-                particleSystem.particleCount = intent.getIntExtra(EXTRA_COUNT, 12)
-                overlayView.particleSystem = particleSystem
+                particleSystem.updateSize(intent.getFloatExtra(EXTRA_SIZE, 12f))
+                particleSystem.updateCount(intent.getIntExtra(EXTRA_COUNT, 12))
             }
         }
         return START_STICKY
