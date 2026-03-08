@@ -1,6 +1,8 @@
 package com.motionease.ui
 
+import android.app.AlertDialog
 import android.content.Intent
+import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
@@ -13,8 +15,8 @@ import com.motionease.overlay.OverlayService
 import dagger.hilt.android.AndroidEntryPoint
 
 data class VehiclePreset(
-    val intensity: Int,      // 0-100
-    val inertia: Int,        // 0-100
+    val intensity: Int,
+    val inertia: Int,
     val label: String,
     val description: String
 )
@@ -23,6 +25,7 @@ data class VehiclePreset(
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
+    private lateinit var prefs: SharedPreferences
     private var selectedVehicle = VehicleType.CAR
     private var overlayActive = false
 
@@ -38,12 +41,25 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        prefs = getSharedPreferences("motionease_settings", MODE_PRIVATE)
         setupVehicleSelector()
         setupSliders()
         setupSwitch()
         applyPreset(VehicleType.CAR)
+
         binding.btnSettings.setOnClickListener {
-            startActivity(Intent(this, SettingsActivity::class.java))
+            if (!overlayActive) {
+                AlertDialog.Builder(this)
+                    .setTitle("Overlay non attivo")
+                    .setMessage("Per personalizzare le particelle devi prima attivare l'overlay dalla schermata principale.")
+                    .setPositiveButton("Attiva ora") { _, _ ->
+                        binding.switchOverlay.isChecked = true
+                    }
+                    .setNegativeButton("Annulla", null)
+                    .show()
+            } else {
+                startActivity(Intent(this, SettingsActivity::class.java))
+            }
         }
     }
 
@@ -84,7 +100,7 @@ class MainActivity : AppCompatActivity() {
         val preset = presets[type] ?: return
         binding.seekIntensity.progress = preset.intensity
         binding.seekInertia.progress = preset.inertia
-        binding.tvIntensity.text = "%"
+        binding.tvIntensity.text = "${preset.intensity}%"
         binding.tvInertia.text = when {
             preset.inertia < 33 -> "Immediato"
             preset.inertia < 66 -> "Bilanciato"
@@ -111,7 +127,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupSliders() {
         binding.seekIntensity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(sb: SeekBar, progress: Int, fromUser: Boolean) {
-                binding.tvIntensity.text = "%"
+                binding.tvIntensity.text = "$progress%"
                 if (fromUser && overlayActive) sendIntensityUpdate(progress / 100f)
             }
             override fun onStartTrackingTouch(sb: SeekBar) {}
@@ -136,7 +152,7 @@ class MainActivity : AppCompatActivity() {
             if (isChecked) {
                 if (!Settings.canDrawOverlays(this)) {
                     Toast.makeText(this, "Dai il permesso overlay nelle impostazioni", Toast.LENGTH_LONG).show()
-                    startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:")))
+                    startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
                     binding.switchOverlay.isChecked = false
                 } else {
                     overlayActive = true
