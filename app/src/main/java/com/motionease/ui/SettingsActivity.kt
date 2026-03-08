@@ -30,14 +30,13 @@ class SettingsActivity : AppCompatActivity() {
 
         prefs = getSharedPreferences("motionease_settings", MODE_PRIVATE)
         loadPreferences()
-
         setupShapeSelector()
         setupPaletteSelector()
         setupSliders()
 
         binding.btnSave.setOnClickListener {
-            saveSettings()
-            Toast.makeText(this, "Salvato", Toast.LENGTH_SHORT).show()
+            savePreferences()
+            Toast.makeText(this, "Preferenze salvate", Toast.LENGTH_SHORT).show()
             finish()
         }
     }
@@ -50,6 +49,13 @@ class SettingsActivity : AppCompatActivity() {
         binding.seekParticleCount.progress = prefs.getInt("count", 6)
         binding.seekOpacity.progress = prefs.getInt("opacity", 75)
         binding.seekSize.progress = prefs.getInt("size", 6)
+        updateLabels()
+    }
+
+    private fun updateLabels() {
+        binding.tvParticleCount.text = "${binding.seekParticleCount.progress + 6}"
+        binding.tvOpacity.text = "${binding.seekOpacity.progress + 5}%"
+        binding.tvSize.text = "${binding.seekSize.progress + 4}dp"
     }
 
     private fun savePreferences() {
@@ -60,6 +66,20 @@ class SettingsActivity : AppCompatActivity() {
             .putInt("opacity", binding.seekOpacity.progress)
             .putInt("size", binding.seekSize.progress)
             .apply()
+    }
+
+    private fun sendLiveUpdate() {
+        val count = binding.seekParticleCount.progress + 6
+        val opacity = (binding.seekOpacity.progress + 5) / 100f
+        val size = (binding.seekSize.progress + 4).toFloat()
+        startService(Intent(this, OverlayService::class.java).apply {
+            action = OverlayService.ACTION_UPDATE_PARTICLES
+            putExtra(OverlayService.EXTRA_SHAPE, selectedShape)
+            putExtra(OverlayService.EXTRA_PALETTE, selectedPalette)
+            putExtra(OverlayService.EXTRA_OPACITY, opacity)
+            putExtra(OverlayService.EXTRA_SIZE, size)
+            putExtra(OverlayService.EXTRA_COUNT, count)
+        })
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -161,7 +181,11 @@ class SettingsActivity : AppCompatActivity() {
         fun refresh() {
             buildGrid(binding.shapeSelector, shapes.size) { i ->
                 val (shape, icon, label) = shapes[i]
-                makeShapeButton(icon, label, shape == selectedShape) { selectedShape = shape; refresh() }
+                makeShapeButton(icon, label, shape == selectedShape) {
+                    selectedShape = shape
+                    refresh()
+                    sendLiveUpdate()
+                }
             }
         }
         refresh()
@@ -176,7 +200,11 @@ class SettingsActivity : AppCompatActivity() {
         fun refresh() {
             buildGrid(binding.paletteSelector, palettes.size) { i ->
                 val (palette, label) = palettes[i]
-                makePaletteButton(palette, label, palette == selectedPalette) { selectedPalette = palette; refresh() }
+                makePaletteButton(palette, label, palette == selectedPalette) {
+                    selectedPalette = palette
+                    refresh()
+                    sendLiveUpdate()
+                }
             }
         }
         refresh()
@@ -184,34 +212,28 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupSliders() {
         binding.seekParticleCount.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { binding.tvParticleCount.text = "" }
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
+                binding.tvParticleCount.text = "${p + 6}"
+                if (fromUser) sendLiveUpdate()
+            }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })
         binding.seekOpacity.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { binding.tvOpacity.text = "%" }
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
+                binding.tvOpacity.text = "${p + 5}%"
+                if (fromUser) sendLiveUpdate()
+            }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
         })
         binding.seekSize.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) { binding.tvSize.text = "dp" }
+            override fun onProgressChanged(sb: SeekBar, p: Int, fromUser: Boolean) {
+                binding.tvSize.text = "${p + 4}dp"
+                if (fromUser) sendLiveUpdate()
+            }
             override fun onStartTrackingTouch(sb: SeekBar) {}
             override fun onStopTrackingTouch(sb: SeekBar) {}
-        })
-    }
-
-    private fun saveSettings() {
-        savePreferences()
-        val count = binding.seekParticleCount.progress + 6
-        val opacity = (binding.seekOpacity.progress + 5) / 100f
-        val size = (binding.seekSize.progress + 4).toFloat()
-        startService(Intent(this, OverlayService::class.java).apply {
-            action = OverlayService.ACTION_UPDATE_PARTICLES
-            putExtra(OverlayService.EXTRA_SHAPE, selectedShape)
-            putExtra(OverlayService.EXTRA_PALETTE, selectedPalette)
-            putExtra(OverlayService.EXTRA_OPACITY, opacity)
-            putExtra(OverlayService.EXTRA_SIZE, size)
-            putExtra(OverlayService.EXTRA_COUNT, count)
         })
     }
 
