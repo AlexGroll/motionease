@@ -31,11 +31,15 @@
     <string msgid="8875138169939072951" name="abc_shareactionprovider_share_with">"Teilen mit"</string>
     <string msgid="9055268688411532828" name="abc_shareactionprovider_share_with_application">"Mit <ns1:g id="APPLICATION_NAME">%s</ns1:g> teilen"</string>
     <string msgid="1656852541809559762" name="abc_toolbar_collapse_description">"Minimieren"</string>
+    <string name="app_name">MotionEase</string>
+    <string name="app_subtitle">Reisekrankheit-Overlay</string>
     <string name="bottomsheet_action_collapse">Ansicht am unteren Rand minimieren</string>
     <string name="bottomsheet_action_expand">Ansicht am unteren Rand maximieren</string>
     <string name="bottomsheet_action_expand_halfway">Zur Hälfte maximieren</string>
     <string name="bottomsheet_drag_handle_clicked">Auf Ziehpunkt doppelt getippt</string>
     <string name="bottomsheet_drag_handle_content_description">Ziehpunkt</string>
+    <string name="btn_save">Speichern</string>
+    <string name="btn_settings">Partikel-Einstellungen</string>
     <string msgid="881409763997275156" name="call_notification_answer_action">"Annehmen"</string>
     <string msgid="8793775615905189152" name="call_notification_answer_video_action">"Video"</string>
     <string msgid="3229508546291798546" name="call_notification_decline_action">"Ablehnen"</string>
@@ -46,10 +50,21 @@
     <string name="character_counter_content_description">Eingegebene Zeichen: %1$d von %2$d</string>
     <string name="character_counter_overflowed_content_description">Zeichenbeschränkung überschritten: %1$d/%2$d</string>
     <string name="clear_text_end_icon_content_description">Text löschen</string>
+    <string name="dialog_activate">Jetzt aktivieren</string>
+    <string name="dialog_cancel">Abbrechen</string>
+    <string name="dialog_overlay_message">Um Partikel anzupassen, müssen Sie zuerst das Overlay vom Hauptbildschirm aktivieren.</string>
+    <string name="dialog_overlay_title">Overlay nicht aktiv</string>
     <string name="error_icon_content_description">Fehler</string>
     <string name="exposed_dropdown_menu_content_description">Drop-down-Menü anzeigen</string>
     <string name="icon_content_description">Dialogfeldsymbol</string>
+    <string name="inertia_balanced">Ausgewogen</string>
+    <string name="inertia_immediate">Sofort</string>
+    <string name="inertia_label">REAKTIVITÄT</string>
+    <string name="inertia_smooth">Sanft</string>
+    <string name="intensity_label">INTENSITÄT</string>
     <string name="item_view_role_description">Tab</string>
+    <string name="language_auto">Automatisch (System)</string>
+    <string name="language_label">Sprache</string>
     <string name="material_clock_toggle_content_description">Vormittags oder Nachmittags auswählen</string>
     <string name="material_hour_24h_suffix">%1$s Stunden</string>
     <string name="material_hour_selection">Stunde auswählen</string>
@@ -105,7 +120,46 @@
     <string name="mtrl_picker_toggle_to_year_selection">Tippen, um zur Jahresansicht zu wechseln</string>
     <string name="mtrl_timepicker_cancel">Abbrechen</string>
     <string name="mtrl_timepicker_confirm">OK</string>
+    <string name="notification_text">Reisekrankheit-Overlay läuft</string>
+    <string name="notification_title">MotionEase aktiv</string>
+    <string name="opacity_label">TRANSPARENZ</string>
+    <string name="overlay_active">Overlay aktiv</string>
+    <string name="overlay_subtitle">Partikel über allen Apps</string>
+    <string name="palette_contrast">Kontrast</string>
+    <string name="palette_dark">Nacht</string>
+    <string name="palette_galaxy">Galaxie</string>
+    <string name="palette_label">PALETTE</string>
+    <string name="palette_light">Tag</string>
+    <string name="palette_neon">Neon</string>
+    <string name="palette_ocean">Ozean</string>
+    <string name="palette_pastel">Pastell</string>
+    <string name="palette_sunset">Sonnenuntergang</string>
+    <string name="palette_winter">Winter</string>
     <string name="password_toggle_content_description">Passwort anzeigen</string>
+    <string name="permission_overlay">Overlay-Berechtigung in den Einstellungen erteilen</string>
+    <string name="preset_airplane">Leicht für Turbulenzen</string>
+    <string name="preset_bus">Ausgewogen für häufige Stopps</string>
+    <string name="preset_car">Reaktiv für Kurven und Bremsen</string>
+    <string name="preset_ship">Sehr sanft für langsame Wellen</string>
+    <string name="preset_train">Sanft für langsame Schwingungen</string>
+    <string name="quantity_label">MENGE</string>
+    <string name="saved">Einstellungen gespeichert</string>
     <string msgid="6264217191555673260" name="search_menu_title">"Suche"</string>
+    <string name="settings_subtitle">Overlay anpassen</string>
+    <string name="settings_title">Partikel</string>
+    <string name="shape_circle">Punkte</string>
+    <string name="shape_heart">Herzen</string>
+    <string name="shape_label">FORM</string>
+    <string name="shape_snowflake">Flocken</string>
+    <string name="shape_star">Sterne</string>
+    <string name="shape_triangle">Dreiecke</string>
+    <string name="shape_wave">Wellen</string>
+    <string name="size_label">GRÖSSE</string>
     <string msgid="6277540029070332960" name="status_bar_notification_info_overflow">"999+"</string>
+    <string name="vehicle_airplane">Flugzeug</string>
+    <string name="vehicle_bus">Bus</string>
+    <string name="vehicle_car">Auto</string>
+    <string name="vehicle_label">FAHRZEUG</string>
+    <string name="vehicle_ship">Schiff</string>
+    <string name="vehicle_train">Zug</string>
 </resources>

@@ -26,6 +26,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final MaterialButton btnSave;
 
   @NonNull
+  public final LinearLayout languageSelector;
+
+  @NonNull
   public final LinearLayout paletteSelector;
 
   @NonNull
@@ -50,12 +53,13 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView tvSize;
 
   private ActivitySettingsBinding(@NonNull ScrollView rootView, @NonNull MaterialButton btnSave,
-      @NonNull LinearLayout paletteSelector, @NonNull SeekBar seekOpacity,
-      @NonNull SeekBar seekParticleCount, @NonNull SeekBar seekSize,
+      @NonNull LinearLayout languageSelector, @NonNull LinearLayout paletteSelector,
+      @NonNull SeekBar seekOpacity, @NonNull SeekBar seekParticleCount, @NonNull SeekBar seekSize,
       @NonNull LinearLayout shapeSelector, @NonNull TextView tvOpacity,
       @NonNull TextView tvParticleCount, @NonNull TextView tvSize) {
     this.rootView = rootView;
     this.btnSave = btnSave;
+    this.languageSelector = languageSelector;
     this.paletteSelector = paletteSelector;
     this.seekOpacity = seekOpacity;
     this.seekParticleCount = seekParticleCount;
@@ -96,6 +100,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.btnSave;
       MaterialButton btnSave = ViewBindings.findChildViewById(rootView, id);
       if (btnSave == null) {
+        break missingId;
+      }
+
+      id = R.id.languageSelector;
+      LinearLayout languageSelector = ViewBindings.findChildViewById(rootView, id);
+      if (languageSelector == null) {
         break missingId;
       }
 
@@ -147,9 +157,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivitySettingsBinding((ScrollView) rootView, btnSave, paletteSelector,
-          seekOpacity, seekParticleCount, seekSize, shapeSelector, tvOpacity, tvParticleCount,
-          tvSize);
+      return new ActivitySettingsBinding((ScrollView) rootView, btnSave, languageSelector,
+          paletteSelector, seekOpacity, seekParticleCount, seekSize, shapeSelector, tvOpacity,
+          tvParticleCount, tvSize);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

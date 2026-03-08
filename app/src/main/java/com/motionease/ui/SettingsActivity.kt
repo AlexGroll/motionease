@@ -27,18 +27,18 @@ class SettingsActivity : AppCompatActivity() {
     private var selectedShape = ParticleShape.CIRCLE
     private var selectedPalette = ColorPalette.PASTEL
 
-    data class LangOption(val code: String, val label: String, val flag: String)
+    data class LangOption(val code: String, val label: String)
 
     private val languages = listOf(
-        LangOption("auto", "Automatica", "🌐"),
-        LangOption("it",   "Italiano",   "🇮🇹"),
-        LangOption("en",   "English",    "🇬🇧"),
-        LangOption("es",   "Español",    "🇪🇸"),
-        LangOption("fr",   "Français",   "🇫🇷"),
-        LangOption("de",   "Deutsch",    "🇩🇪"),
-        LangOption("pt",   "Português",  "🇧🇷"),
-        LangOption("ja",   "日本語",      "🇯🇵"),
-        LangOption("zh",   "中文",        "🇨🇳")
+        LangOption("auto", "Automatica"),
+        LangOption("it", "Italiano"),
+        LangOption("en", "English"),
+        LangOption("es", "Español"),
+        LangOption("fr", "Français"),
+        LangOption("de", "Deutsch"),
+        LangOption("pt", "Português"),
+        LangOption("ja", "日本語"),
+        LangOption("zh", "中文")
     )
 
     override fun attachBaseContext(newBase: Context) {
@@ -135,11 +135,7 @@ class SettingsActivity : AppCompatActivity() {
                     setOnClickListener {
                         if (lang.code != savedLang) applyLanguage(lang.code)
                     }
-                    addView(TextView(context).apply {
-                        text = lang.flag
-                        textSize = 20f
-                        layoutParams = LinearLayout.LayoutParams(dp(36), LinearLayout.LayoutParams.WRAP_CONTENT)
-                    })
+                    
                     addView(TextView(context).apply {
                         text = lang.label
                         textSize = 14f
