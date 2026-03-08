@@ -1,6 +1,7 @@
 package com.motionease.ui
 
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
@@ -18,6 +19,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySettingsBinding
+    private lateinit var prefs: SharedPreferences
     private var selectedShape = ParticleShape.CIRCLE
     private var selectedPalette = ColorPalette.PASTEL
 
@@ -25,14 +27,39 @@ class SettingsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        prefs = getSharedPreferences("motionease_settings", MODE_PRIVATE)
+        loadPreferences()
+
         setupShapeSelector()
         setupPaletteSelector()
         setupSliders()
+
         binding.btnSave.setOnClickListener {
             saveSettings()
             Toast.makeText(this, "Salvato", Toast.LENGTH_SHORT).show()
             finish()
         }
+    }
+
+    private fun loadPreferences() {
+        val shapeName = prefs.getString("shape", ParticleShape.CIRCLE.name)
+        val paletteName = prefs.getString("palette", ColorPalette.PASTEL.name)
+        selectedShape = ParticleShape.valueOf(shapeName ?: ParticleShape.CIRCLE.name)
+        selectedPalette = ColorPalette.valueOf(paletteName ?: ColorPalette.PASTEL.name)
+        binding.seekParticleCount.progress = prefs.getInt("count", 6)
+        binding.seekOpacity.progress = prefs.getInt("opacity", 75)
+        binding.seekSize.progress = prefs.getInt("size", 6)
+    }
+
+    private fun savePreferences() {
+        prefs.edit()
+            .putString("shape", selectedShape.name)
+            .putString("palette", selectedPalette.name)
+            .putInt("count", binding.seekParticleCount.progress)
+            .putInt("opacity", binding.seekOpacity.progress)
+            .putInt("size", binding.seekSize.progress)
+            .apply()
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -111,16 +138,11 @@ class SettingsActivity : AppCompatActivity() {
             for (col in 0..2) {
                 val index = row * 3 + col
                 if (index < count) {
-                    val btn = builder(index).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            0,
-                            LinearLayout.LayoutParams.WRAP_CONTENT,
-                            1f
-                        ).also {
+                    rowLayout.addView(builder(index).apply {
+                        layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).also {
                             if (col < 2) it.marginEnd = dp(6)
                         }
-                    }
-                    rowLayout.addView(btn)
+                    })
                 }
             }
             container.addView(rowLayout)
@@ -179,6 +201,7 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun saveSettings() {
+        savePreferences()
         val count = binding.seekParticleCount.progress + 6
         val opacity = (binding.seekOpacity.progress + 5) / 100f
         val size = (binding.seekSize.progress + 4).toFloat()
