@@ -34,34 +34,24 @@ object ParticleRenderer {
         canvas.drawPath(path, paint)
     }
 
-    private fun drawHeart(canvas: Canvas, paint: Paint, cx: Float, cy: Float, size: Float) {
-        val s = size * 0.9f
+        private fun drawHeart(canvas: Canvas, paint: Paint, cx: Float, cy: Float, size: Float) {
         val path = Path()
-        // Heart drawn symmetrically around cx, cy
-        path.moveTo(cx, cy + s * 0.4f)
-        // Left curve
+        val s = size
+        path.moveTo(cx, cy + s * 0.6f)
         path.cubicTo(
-            cx - s * 0.1f, cy,
-            cx - s * 0.9f, cy - s * 0.2f,
-            cx - s * 0.5f, cy - s * 0.7f
+            cx - s * 0.1f, cy + s * 0.3f,
+            cx - s * 1.4f, cy - s * 0.1f,
+            cx - s * 0.7f, cy - s * 0.7f
         )
-        // Top left arc
         path.cubicTo(
-            cx - s * 0.1f, cy - s * 1.1f,
-            cx + s * 0.3f, cy - s * 1.0f,
-            cx, cy - s * 0.5f
+            cx - s * 0.3f, cy - s * 1.1f,
+            cx + s * 0.3f, cy - s * 1.1f,
+            cx + s * 0.7f, cy - s * 0.7f
         )
-        // Top right arc
         path.cubicTo(
-            cx - s * 0.3f, cy - s * 1.0f,
-            cx + s * 0.1f, cy - s * 1.1f,
-            cx + s * 0.5f, cy - s * 0.7f
-        )
-        // Right curve
-        path.cubicTo(
-            cx + s * 0.9f, cy - s * 0.2f,
-            cx + s * 0.1f, cy,
-            cx, cy + s * 0.4f
+            cx + s * 1.4f, cy - s * 0.1f,
+            cx + s * 0.1f, cy + s * 0.3f,
+            cx, cy + s * 0.6f
         )
         path.close()
         canvas.drawPath(path, paint)
@@ -125,3 +115,4 @@ object ParticleRenderer {
         canvas.drawPath(path, paint)
     }
 }
+
