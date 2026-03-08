@@ -26,7 +26,7 @@ class OnboardingActivity : AppCompatActivity() {
     private lateinit var dotsContainer: LinearLayout
 
     data class OnboardingPage(
-        val emoji: String,
+        val iconRes: Int,
         val title: String,
         val subtitle: String,
         val body: String,
@@ -34,10 +34,10 @@ class OnboardingActivity : AppCompatActivity() {
     )
 
     private val pages by lazy { listOf(
-        OnboardingPage("🧠", getString(R.string.onb_title_1), getString(R.string.onb_sub_1), getString(R.string.onb_body_1)),
-        OnboardingPage("✨", getString(R.string.onb_title_2), getString(R.string.onb_sub_2), getString(R.string.onb_body_2)),
-        OnboardingPage("🚗", getString(R.string.onb_title_3), getString(R.string.onb_sub_3), getString(R.string.onb_body_3)),
-        OnboardingPage("🔓", getString(R.string.onb_title_4), getString(R.string.onb_sub_4), getString(R.string.onb_body_4), true)
+        OnboardingPage(R.drawable.ic_onb_brain, getString(R.string.onb_title_1), getString(R.string.onb_sub_1), getString(R.string.onb_body_1)),
+        OnboardingPage(R.drawable.ic_onb_sparkle, getString(R.string.onb_title_2), getString(R.string.onb_sub_2), getString(R.string.onb_body_2)),
+        OnboardingPage(R.drawable.ic_onb_car, getString(R.string.onb_title_3), getString(R.string.onb_sub_3), getString(R.string.onb_body_3)),
+        OnboardingPage(R.drawable.ic_onb_unlock, getString(R.string.onb_title_4), getString(R.string.onb_sub_4), getString(R.string.onb_body_4), true)
     )}
 
     override fun attachBaseContext(newBase: Context) {
@@ -185,12 +185,13 @@ class OnboardingActivity : AppCompatActivity() {
             }
             val page = pages[position]
 
-            // Emoji
-            inner.addView(TextView(this@OnboardingActivity).apply {
-                text = page.emoji
-                textSize = 72f
-                gravity = Gravity.CENTER
-                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).also { it.bottomMargin = dp(36) }
+            // Icon
+            inner.addView(ImageView(this@OnboardingActivity).apply {
+                setImageResource(page.iconRes)
+                layoutParams = LinearLayout.LayoutParams(dp(100), dp(100)).also {
+                    it.gravity = Gravity.CENTER_HORIZONTAL
+                    it.bottomMargin = dp(36)
+                }
             })
 
             // Titolo

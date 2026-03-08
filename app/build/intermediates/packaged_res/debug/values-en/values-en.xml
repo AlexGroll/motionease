@@ -17,6 +17,7 @@
     <string name="language_label">Language</string>
     <string name="notification_text">Motion sickness overlay running</string>
     <string name="notification_title">MotionEase active</string>
+    <string name="onb_back">Back</string>
     <string name="onb_body_1">Your eyes see a still screen. Your inner ear feels movement. Your brain interprets this conflict as poisoning and responds with nausea and dizziness.</string>
     <string name="onb_body_2">Semi-transparent particles move in sync with the vehicle real movement. Your eyes receive consistent motion signals, eliminating the sensory conflict.</string>
     <string name="onb_body_3">1. Choose your vehicle\n2. Activate the overlay with one tap\n3. Use your phone normally, the particles will do the rest</string>

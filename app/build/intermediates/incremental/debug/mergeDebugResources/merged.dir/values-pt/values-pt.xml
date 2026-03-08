@@ -51,6 +51,7 @@
     <string name="language_label">Idioma</string>
     <string name="notification_text">Overlay antienjoo em execucao</string>
     <string name="notification_title">MotionEase ativo</string>
+    <string name="onb_back">Voltar</string>
     <string name="onb_body_1">Seus olhos veem uma tela parada. Seu ouvido interno sente o movimento. Seu cerebro interpreta esse conflito como envenenamento e responde com nausea.</string>
     <string name="onb_body_2">Particulas semitransparentes se movem em sincronia com o movimento real do veiculo, eliminando o conflito sensorial.</string>
     <string name="onb_body_3">1. Escolha seu veiculo\n2. Ative o overlay com um toque\n3. Use o telefone normalmente</string>

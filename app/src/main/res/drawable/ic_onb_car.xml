@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp" android:viewportWidth="100" android:viewportHeight="100">
+    <!-- Corpo auto -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M15,62 L15,55 L28,55 L40,38 L70,38 L82,55 L85,55 L85,62 L15,62 Z"/>
+    <!-- Tettuccio / finestrini -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M31,55 L40,42 L62,42 L72,55"/>
+    <!-- Divisore finestrini -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.0"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M51,42 L51,55"/>
+    <!-- Ruota sinistra -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M30,62 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    <!-- Ruota destra -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M70,62 m-9,0 a9,9 0 1,0 18,0 a9,9 0 1,0 -18,0"/>
+    <!-- Cerchio ruota sx -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M30,62 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+    <!-- Cerchio ruota dx -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="1.5"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M70,62 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+</vector>

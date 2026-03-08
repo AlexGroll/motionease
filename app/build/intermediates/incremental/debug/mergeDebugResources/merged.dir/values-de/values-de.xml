@@ -122,6 +122,7 @@
     <string name="mtrl_timepicker_confirm">OK</string>
     <string name="notification_text">Reisekrankheit-Overlay lauft</string>
     <string name="notification_title">MotionEase aktiv</string>
+    <string name="onb_back">Zuruck</string>
     <string name="onb_body_1">Ihre Augen sehen einen ruhigen Bildschirm. Ihr Innenohr spurt Bewegung. Ihr Gehirn interpretiert diesen Konflikt als Vergiftung und reagiert mit Ubelkeit.</string>
     <string name="onb_body_2">Halbtransparente Partikel bewegen sich synchron mit der echten Fahrzeugbewegung und eliminieren den sensorischen Konflikt.</string>
     <string name="onb_body_3">1. Wahlen Sie Ihr Fahrzeug\n2. Aktivieren Sie das Overlay mit einem Tap\n3. Benutzen Sie Ihr Telefon normal</string>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp" android:height="120dp" android:viewportWidth="100" android:viewportHeight="100">
+    <!-- Corpo lucchetto -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M28,48 L28,78 C28,80 30,82 32,82 L68,82 C70,82 72,80 72,78 L72,48 C72,46 70,44 68,44 L32,44 C30,44 28,46 28,48 Z"/>
+    <!-- Arco lucchetto (aperto - spostato a sinistra) -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.2"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M38,44 L38,30 C38,22 50,18 56,24 C59,27 59,31 59,34"/>
+    <!-- Buco serratura -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.0"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M50,60 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+    <!-- Linea sotto buco -->
+    <path
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2.0"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"
+        android:pathData="M50,65 L50,72"/>
+</vector>

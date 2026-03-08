@@ -17,6 +17,7 @@
     <string name="language_label">Langue</string>
     <string name="notification_text">Overlay anti-mal des transports en cours</string>
     <string name="notification_title">MotionEase actif</string>
+    <string name="onb_back">Retour</string>
     <string name="onb_body_1">Vos yeux voient un ecran fixe. Votre oreille interne ressent le mouvement. Votre cerveau interprete ce conflit comme un empoisonnement et repond par des nausees.</string>
     <string name="onb_body_2">Des particules semi-transparentes se deplacent en synchronie avec le mouvement reel du vehicule, eliminant le conflit sensoriel.</string>
     <string name="onb_body_3">1. Choisissez votre vehicule\n2. Activez l\'overlay d\'un tap\n3. Utilisez votre telephone normalement</string>

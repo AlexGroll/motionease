@@ -122,6 +122,7 @@
     <string name="mtrl_timepicker_confirm">Aceptar</string>
     <string name="notification_text">Overlay antimareo en ejecucion</string>
     <string name="notification_title">MotionEase activo</string>
+    <string name="onb_back">Atras</string>
     <string name="onb_body_1">Tus ojos ven una pantalla quieta. Tu oido interno siente el movimiento. Tu cerebro interpreta este conflicto como envenenamiento y responde con nauseas.</string>
     <string name="onb_body_2">Particulas semitransparentes se mueven en sincronia con el movimiento real del vehiculo, eliminando el conflicto sensorial.</string>
     <string name="onb_body_3">1. Elige tu medio de transporte\n2. Activa el overlay con un tap\n3. Usa el telefono normalmente</string>

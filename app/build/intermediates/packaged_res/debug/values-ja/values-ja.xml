@@ -17,6 +17,7 @@
     <string name="language_label">言語</string>
     <string name="notification_text">乗り物酔いオーバーレイ実行中</string>
     <string name="notification_title">MotionEase 有効</string>
+    <string name="onb_back">戻る</string>
     <string name="onb_body_1">目は静止した画面を見ています。内耳は動きを感じています。脳はこの矛盾を中毒として解釈し、吐き気やめまいで反応します。</string>
     <string name="onb_body_2">半透明のパーティクルが車両の実際の動きと同期して動き、感覚の矛盾を解消します。</string>
     <string name="onb_body_3">1. 乗り物を選択\n2. オーバーレイをタップで有効化\n3. 通常通りスマホを使用</string>

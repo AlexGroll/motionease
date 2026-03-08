@@ -21,6 +21,7 @@
     <string name="language_label">Lingua</string>
     <string name="notification_text">Overlay antichinetosi in esecuzione</string>
     <string name="notification_title">MotionEase attivo</string>
+    <string name="onb_back">Indietro</string>
     <string name="onb_body_1">I tuoi occhi vedono lo schermo fermo. Il tuo orecchio interno percepisce il movimento. Il cervello interpreta questo conflitto come un avvelenamento e risponde con nausea e vertigini.</string>
     <string name="onb_body_2">Particelle semitrasparenti si muovono in sincronia con il movimento reale del veicolo. I tuoi occhi ricevono segnali di movimento coerenti, eliminando il conflitto sensoriale.</string>
     <string name="onb_body_3">1. Scegli il tuo mezzo di trasporto\n2. Attiva l\'overlay con un tap\n3. Usa il telefono normalmente, le particelle faranno il resto</string>

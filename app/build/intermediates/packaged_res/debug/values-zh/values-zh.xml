@@ -17,6 +17,7 @@
     <string name="language_label">语言</string>
     <string name="notification_text">晕动症覆盖层运行中</string>
     <string name="notification_title">MotionEase 已激活</string>
+    <string name="onb_back">返回</string>
     <string name="onb_body_1">你的眼睛看到静止的屏幕。你的内耳感受到运动。大脑将这种冲突解释为中毒，并以恶心和头晕作为反应。</string>
     <string name="onb_body_2">半透明粒子与车辆的真实运动同步移动，消除感官冲突。</string>
     <string name="onb_body_3">1. 选择你的交通工具\n2. 一键激活覆盖层\n3. 正常使用手机</string>
