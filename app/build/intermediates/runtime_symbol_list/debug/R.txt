@@ -2923,6 +2923,7 @@ int drawable ic_mtrl_checked_circle 0x7f070093
 int drawable ic_mtrl_chip_checked_black 0x7f070094
 int drawable ic_mtrl_chip_checked_circle 0x7f070095
 int drawable ic_mtrl_chip_close_circle 0x7f070096
+int drawable ic_notification 0x7f0700f4
 int drawable ic_onb_brain 0x7f0700f0
 int drawable ic_onb_car 0x7f0700f1
 int drawable ic_onb_sparkle 0x7f0700f2

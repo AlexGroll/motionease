@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-36:12
-INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-36:12
-INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-36:12
-INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-36:12
+ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-46:12
+INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:2:1-46:12
 MERGED from [androidx.databinding:viewbinding:8.2.2] C:\Users\a_pc_\.gradle\caches\transforms-3\06639064a6d0cd0a0666fa2c939ed3f6\transformed\jetified-viewbinding-8.2.2\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\a_pc_\.gradle\caches\transforms-3\16cb32475fd730e73dbd79c89cb39392\transformed\material-1.11.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\a_pc_\.gradle\caches\transforms-3\c15dd4ef4c336679009d6ab6ab8ee939\transformed\jetified-appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
@@ -77,8 +77,8 @@ ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:8:5-84
 	android:name
 		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:8:22-82
 application
-ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:10:5-35:19
-INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:10:5-35:19
+ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:10:5-45:19
+INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:10:5-45:19
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\a_pc_\.gradle\caches\transforms-3\16cb32475fd730e73dbd79c89cb39392\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.11.0] C:\Users\a_pc_\.gradle\caches\transforms-3\16cb32475fd730e73dbd79c89cb39392\transformed\material-1.11.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] C:\Users\a_pc_\.gradle\caches\transforms-3\a4e1faeda656c6af2e8bee0cbd53903b\transformed\constraintlayout-2.0.1\AndroidManifest.xml:9:5-20
@@ -149,6 +149,22 @@ ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:31:13-33:4
 		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:33:17-47
 	android:name
 		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:32:17-76
+service#com.motionease.MotionEaseTileService
+ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:36:9-44:19
+	android:label
+		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:39:13-39
+	android:exported
+		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:40:13-77
+	android:name
+		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:37:13-50
+intent-filter#action:name:android.service.quicksettings.action.QS_TILE
+ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:41:13-43:29
+action#android.service.quicksettings.action.QS_TILE
+ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:42:17-86
+	android:name
+		ADDED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml:42:25-84
 uses-sdk
 INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\a_pc_\MotionEase\app\src\main\AndroidManifest.xml

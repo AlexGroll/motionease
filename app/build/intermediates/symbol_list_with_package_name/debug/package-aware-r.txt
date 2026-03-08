@@ -2924,6 +2924,7 @@ drawable ic_mtrl_checked_circle
 drawable ic_mtrl_chip_checked_black
 drawable ic_mtrl_chip_checked_circle
 drawable ic_mtrl_chip_close_circle
+drawable ic_notification
 drawable ic_onb_brain
 drawable ic_onb_car
 drawable ic_onb_sparkle
