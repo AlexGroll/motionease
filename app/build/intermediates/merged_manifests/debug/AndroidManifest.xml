@@ -30,6 +30,15 @@
         android:testOnly="true"
         android:theme="@style/Theme.MotionEase" >
         <activity
+            android:name="com.motionease.ui.OnboardingActivity"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
             android:name="com.motionease.ui.MainActivity"
             android:exported="true" >
             <intent-filter>
