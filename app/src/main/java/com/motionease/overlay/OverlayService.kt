@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.graphics.PixelFormat
 import android.os.Build
@@ -57,8 +58,20 @@ class OverlayService : Service() {
         super.onCreate()
         createNotificationChannel()
         startForeground(1, buildNotification())
+        loadSavedParticleSettings()
         setupOverlay()
         startSensorCollection()
+    }
+
+    private fun loadSavedParticleSettings() {
+        val prefs = getSharedPreferences("motionease_settings", Context.MODE_PRIVATE)
+        val shapeName = prefs.getString("shape", ParticleShape.CIRCLE.name)
+        val paletteName = prefs.getString("palette", ColorPalette.PASTEL.name)
+        particleSystem.shape = try { ParticleShape.valueOf(shapeName!!) } catch (e: Exception) { ParticleShape.CIRCLE }
+        particleSystem.palette = try { ColorPalette.valueOf(paletteName!!) } catch (e: Exception) { ColorPalette.PASTEL }
+        particleSystem.opacity = (prefs.getInt("opacity", 75) + 5) / 100f
+        particleSystem.updateSize((prefs.getInt("size", 6) + 4).toFloat())
+        particleSystem.updateCount(prefs.getInt("count", 6) + 6)
     }
 
     private fun setupOverlay() {
