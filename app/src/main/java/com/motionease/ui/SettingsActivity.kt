@@ -146,13 +146,14 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun buildGrid(container: LinearLayout, count: Int, builder: (Int) -> LinearLayout) {
         container.removeAllViews()
-        for (row in 0..1) {
+        val rows = Math.ceil(count / 3.0).toInt()
+        for (row in 0 until rows) {
             val rowLayout = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).also { it.bottomMargin = if (row == 0) dp(8) else 0 }
+                ).also { it.bottomMargin = if (row < rows - 1) dp(8) else 0 }
                 weightSum = 3f
             }
             for (col in 0..2) {
@@ -162,6 +163,11 @@ class SettingsActivity : AppCompatActivity() {
                         layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).also {
                             if (col < 2) it.marginEnd = dp(6)
                         }
+                    })
+                } else {
+                    // Placeholder per mantenere allineamento
+                    rowLayout.addView(android.view.View(this).apply {
+                        layoutParams = LinearLayout.LayoutParams(0, 1, 1f)
                     })
                 }
             }
