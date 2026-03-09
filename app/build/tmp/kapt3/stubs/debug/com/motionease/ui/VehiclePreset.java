@@ -1,5 +1,7 @@
 package com.motionease.ui;
 
+import com.google.android.gms.ads.MobileAds;
+import com.motionease.ads.AppOpenAdManager;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.SharedPreferences;

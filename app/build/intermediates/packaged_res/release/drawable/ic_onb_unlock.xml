@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="85dp" android:height="120dp"
+    android:viewportWidth="69.21" android:viewportHeight="98.18">
+    <!-- Corpo rettangolo -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:pathData="M6.08,34.23 L63.13,34.23 C65.94,34.23 68.21,36.5 68.21,39.31 L68.21,92.1 C68.21,94.91 65.94,97.18 63.13,97.18 L6.08,97.18 C3.27,97.18 1,94.91 1,92.1 L1,39.31 C1,36.5 3.27,34.23 6.08,34.23 Z"/>
+    <!-- Cerchio pieno serratura -->
+    <path
+        android:fillColor="#2AD4E8"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:pathData="M34.61,58.28 m-5.75,0 a5.75,5.75 0 1,0 11.5,0 a5.75,5.75 0 1,0 -11.5,0"/>
+    <!-- Linea sotto serratura -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M34.61,78.65 L34.61,64.88"/>
+    <!-- Arco lucchetto aperto -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#2AD4E8"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:pathData="M59.92,18.46 C59.92,18.46,53.28,0.2,33.91,1.03c0,0,-18.2,0.2,-24.1,19.65c-0.34,1.14,-0.52,2.33,-0.52,3.52v10.03"/>
+</vector>
